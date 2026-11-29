@@ -7,124 +7,128 @@ export default function Perfil() {
 
   return (
     <main className="shell-main">
-      <section className="vista-actual">
+      <section className="vista-actual perfil-vista">
+
         <p className="etiqueta">MI CUENTA</p>
         <h2>Mi perfil</h2>
 
         {!usuario ? (
-          <div className="area-contenido text-center p-4">
-            <i className="bi bi-person-circle fs-1 text-secondary"></i>
-            <p className="mt-3 mb-0">
+          <div className="perfil-cargando">
+            <i className="bi bi-person-circle perfil-icono-cargando"></i>
+
+            <p>
               Cargando información de tu cuenta...
             </p>
           </div>
         ) : (
-          <div className="area-contenido p-0 overflow-hidden">
+          <div className="perfil-contenedor">
 
+            {/* Encabezado verde */}
+            <div className="perfil-portada"></div>
 
-            <div style={{
-                  background: '#1e4938',
-                  height: '145px'
-                  }}
-            ></div>
+            <div className="perfil-contenido">
 
-            <div className="px-4 pb-4 text-center">
+              {/* Fotografía o icono de perfil */}
+              <div className="perfil-avatar-contenedor">
 
-              <div style={{ marginTop: '-45px' }}>
                 {usuario.isAnonymous ? (
-                  <div
-                    className="rounded-circle bg-white d-flex align-items-center justify-content-center mx-auto border border-3"
-                    style={{ width: 90, height: 90 }}
-                  >
-                    <i className="bi bi-person-fill fs-1 text-success"></i>
+                  <div className="perfil-avatar perfil-avatar-icono">
+                    <i className="bi bi-person-fill"></i>
                   </div>
                 ) : usuario.photoURL ? (
                   <img
                     src={usuario.photoURL}
                     alt="Foto de perfil"
-                    className="rounded-circle border border-3 border-white"
-                    width="90"
-                    height="90"
-                    style={{ objectFit: 'cover' }}
+                    className="perfil-avatar perfil-avatar-imagen"
                   />
                 ) : (
-                  <div
-                    className="rounded-circle bg-white d-flex align-items-center justify-content-center mx-auto border border-3"
-                    style={{ width: 90, height: 90 }}
-                  >
-                    <i className="bi bi-person-fill fs-1 text-success"></i>
+                  <div className="perfil-avatar perfil-avatar-icono">
+                    <i className="bi bi-person-fill"></i>
                   </div>
                 )}
+
               </div>
 
-              <h4 className="fw-semibold mt-3 mb-1">
+              {/* Nombre y tipo de cuenta */}
+              <h3 className="perfil-nombre">
                 {usuario.isAnonymous
                   ? 'Usuario invitado'
                   : usuario.displayName || 'Mi cuenta'}
-              </h4>
+              </h3>
 
-              <span className="badge rounded-pill text-bg-success mb-3">
+              <span className="perfil-estado">
                 {usuario.isAnonymous
                   ? 'Cuenta de invitado'
                   : 'Cuenta vinculada'}
               </span>
 
+              {/* Correo electrónico */}
               {!usuario.isAnonymous && (
-                <div className="bg-light rounded-3 p-3 text-start mb-3">
-                  <p className="small text-secondary mb-1">
+                <div className="perfil-correo">
+
+                  <p className="perfil-etiqueta-dato">
                     CORREO ELECTRÓNICO
                   </p>
-                  <p className="mb-0 fw-medium text-break">
-                    <i className="bi bi-envelope me-2 text-success"></i>
+
+                  <p className="perfil-dato">
+                    <i className="bi bi-envelope"></i>
                     {usuario.email || 'Sin correo registrado'}
                   </p>
+
                 </div>
               )}
 
+              {/* Opciones de cuenta */}
               {usuario.isAnonymous ? (
                 <>
-                  <p className="text-secondary small mb-4">
+
+                  <p className="perfil-descripcion">
                     Vincula tu cuenta con Google para identificarte
                     al utilizar la aplicación.
                   </p>
 
                   <button
                     type="button"
-                    className="btn btn-success w-100 py-2"
+                    className="perfil-boton-google"
                     onClick={entrarConGoogle}
                     disabled={!enLinea}
                   >
-                    <i className="bi bi-google me-2"></i>
+                    <i className="bi bi-google"></i>
                     Continuar con Google
                   </button>
+
                 </>
               ) : (
                 <>
-                  <div className="d-flex align-items-center justify-content-between py-3 border-top border-bottom mb-3">
-                    <span className="text-secondary small">
-                      Método de acceso
-                    </span>
-                    <span className="fw-medium small">
-                      <i className="bi bi-google text-success me-2"></i>
+
+                  <div className="perfil-metodo">
+
+                    <span>Método de acceso</span>
+
+                    <strong>
+                      <i className="bi bi-google"></i>
                       Google
-                    </span>
+                    </strong>
+
                   </div>
 
                   <button
                     type="button"
-                    className="btn btn-outline-danger w-100 py-2"
+                    className="perfil-boton-salir"
                     onClick={salir}
                     disabled={!enLinea}
                   >
-                    <i className="bi bi-box-arrow-right me-2"></i>
+                    <i className="bi bi-box-arrow-right"></i>
                     Cerrar sesión
                   </button>
+
                 </>
               )}
 
+              {/* Aviso cuando no hay conexión */}
               {!enLinea && (
-                <p className="text-secondary small mt-3 mb-0">
-                  <i className="bi bi-wifi-off me-1"></i>
+                <p className="perfil-aviso-offline">
+                  <i className="bi bi-wifi-off"></i>
                   Algunas acciones requieren conexión a Internet.
                 </p>
               )}
@@ -132,6 +136,7 @@ export default function Perfil() {
             </div>
           </div>
         )}
+
       </section>
     </main>
   );
