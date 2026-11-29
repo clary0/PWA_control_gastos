@@ -1,4 +1,3 @@
-
 export default function TarjetaProducto({ producto }) {
   return (
     <article className="card h-100">

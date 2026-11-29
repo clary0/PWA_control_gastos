@@ -6,7 +6,7 @@ export default function BarraSesion() {
 
   const enLinea = useEnLinea() // Google necesita red
 
-  if (!usuario) return <span className="navbar-text">Sin sesión</span>
+    if (!usuario) return <span className="navbar-text">Sin sesión</span>
 
     if (usuario.isAnonymous) {
     return (

@@ -1,36 +1,23 @@
-
-import { useState, useEffect } from 'react'
-import { useInstalacion } from '../../hooks/useInstalacion.js'
+import { useState } from 'react';
+import { useInstalacion } from '../../hooks/useInstalacion.js';
 
 export default function InstallButton() {
-  const { puedeInstalar, instalar } = useInstalacion()
-  const [ayuda, setAyuda] = useState(false)
-  const [yaInstalada, setYaInstalada] = useState(false)
+  const {
+    puedeInstalar,
+    yaInstalada,
+    instalar,
+  } = useInstalacion();
+
+  const [ayuda, setAyuda] = useState(false);
 
   const esIOS =
     typeof navigator !== 'undefined' &&
-    /iphone|ipad|ipod/i.test(navigator.userAgent)
+    /iphone|ipad|ipod/i.test(navigator.userAgent);
 
-  useEffect(() => {
-    const comprobarInstalacion = () => {
-      const instalada =
-        window.matchMedia('(display-mode: standalone)').matches ||
-        window.navigator.standalone === true
+  // Si ya está instalada, no mostrar el botón.
+  if (yaInstalada) return null;
 
-      setYaInstalada(instalada)
-    }
-
-    comprobarInstalacion()
-
-    window.addEventListener('appinstalled', comprobarInstalacion)
-
-    return () => {
-      window.removeEventListener('appinstalled', comprobarInstalacion)
-    }
-  }, [])
-
-  if (yaInstalada) return null
-
+  // Si el navegador permite instalar.
   if (puedeInstalar) {
     return (
       <button
@@ -41,10 +28,11 @@ export default function InstallButton() {
         <i className="bi bi-download me-1" aria-hidden="true"></i>
         Instalar
       </button>
-    )
+    );
   }
 
-  if (!esIOS) return null
+  // Instrucciones para instalar en iOS.
+  if (!esIOS) return null;
 
   return (
     <>
@@ -66,5 +54,5 @@ export default function InstallButton() {
         </div>
       )}
     </>
-  )
+  );
 }
