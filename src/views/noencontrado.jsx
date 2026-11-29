@@ -1,4 +1,3 @@
-
 export default function NoEncontrado({ volverInicio }) {
   return (
     <section className="vista-actual pagina-no-encontrada">
@@ -7,8 +6,7 @@ export default function NoEncontrado({ volverInicio }) {
       <div className="area-contenido">
         <h2>¡Ups! Esta página no existe</h2>
         <p>
-          La dirección que ingresaste no es válida
-          o la página que buscas no está disponible.
+         Parece que te has perdido. La página que buscas no está disponible o la dirección es incorrecta.
         </p>
 
         <button type="button" onClick={volverInicio}>
