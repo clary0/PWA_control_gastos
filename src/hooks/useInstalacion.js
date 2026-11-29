@@ -1,57 +1,107 @@
 
-import { useSyncExternalStore } from 'react'
+import { useSyncExternalStore } from 'react';
 
-// Variable que almacena el evento de instalación
-let aviso = null
-const oyentes = new Set()
+// Evento que permite instalar la PWA.
+let aviso = null;
 
-const notificar = () => oyentes.forEach((fn) => fn())
+// Estado de instalación.
+let instalada =
+  typeof window !== 'undefined' &&
+  (
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true
+  );
 
-// Detectar cuando el navegador permite instalar la PWA
+const oyentes = new Set();
+
+const notificar = () => {
+  oyentes.forEach((fn) => fn());
+};
+
+// Detectar cambios en el estado de instalación.
+function comprobarInstalacion() {
+  if (typeof window === 'undefined') return;
+
+  const nuevaInstalacion =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+
+  if (nuevaInstalacion !== instalada) {
+    instalada = nuevaInstalacion;
+
+    if (instalada) {
+      aviso = null;
+    }
+
+    notificar();
+  }
+}
+
 if (typeof window !== 'undefined') {
+  const modoStandalone = window.matchMedia(
+    '(display-mode: standalone)'
+  );
+
+  // Detectar cuando el navegador permite instalar.
   window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault()
-    aviso = e
-    notificar()
-  })
+    e.preventDefault();
 
-  // Detectar cuando Control de Gastos ya fue instalada
+    if (instalada) return;
+
+    aviso = e;
+    notificar();
+  });
+
+  // Detectar cuando se instala la aplicación.
   window.addEventListener('appinstalled', () => {
-    aviso = null
-    notificar()
-  })
+    instalada = true;
+    aviso = null;
+    notificar();
+  });
+
+  // Detectar cambios en el modo de visualización.
+  modoStandalone.addEventListener('change', comprobarInstalacion);
 }
 
-// Suscripción a los cambios
+// Suscripción a los cambios.
 function suscribir(fn) {
-  oyentes.add(fn)
-  return () => oyentes.delete(fn)
+  oyentes.add(fn);
+  return () => oyentes.delete(fn);
 }
 
-// Hook personalizado de instalación
+// Obtener el estado actual.
+function obtenerEstado() {
+  return `${instalada}-${aviso !== null}`;
+}
+
+// Hook personalizado.
 export function useInstalacion() {
-  const evento = useSyncExternalStore(
+  const estado = useSyncExternalStore(
     suscribir,
-    () => aviso,
-    () => null
-  )
+    obtenerEstado,
+    () => 'false-false'
+  );
 
-  // Función para instalar la aplicación
+  // Instalar la aplicación.
   async function instalar() {
-    if (!evento) return
+    if (!aviso || instalada) return;
 
-    evento.prompt()
+    const evento = aviso;
+    aviso = null;
+    notificar();
 
-    const { outcome } = await evento.userChoice
+    await evento.prompt();
 
-    console.log('Instalación de Control de Gastos:', outcome)
+    const { outcome } = await evento.userChoice;
 
-    aviso = null
-    notificar()
+    console.log('Instalación de Control de Gastos:', outcome);
+
+    comprobarInstalacion();
   }
 
   return {
-    puedeInstalar: evento !== null,
+    puedeInstalar: estado.split('-')[1] === 'true',
+    yaInstalada: instalada,
     instalar,
-  }
+  };
 }
