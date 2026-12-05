@@ -18,21 +18,21 @@ export default function ListaProductos() {
   // Estado de carga
   if (cargando) {
     return (
-      <main className="shell-main shell-main--productos">
+      <>
         <Cargando />
-      </main>
+      </>
     );
   }
 
   // Estado de error
   if (error) {
     return (
-      <main className="shell-main shell-main--productos">
+      <>
         <ErrorCarga
           mensaje={error.message}
           onReintentar={reintentar}
         />
-      </main>
+      </>
     );
   }
 
@@ -42,15 +42,15 @@ export default function ListaProductos() {
   // Estado sin resultados
   if (!productos.length) {
     return (
-      <main className="shell-main shell-main--productos">
+      <>
         <Vacio />
-      </main>
+      </>
     );
   }
 
   // Estado con datos
   return (
-    <main className="shell-main shell-main--productos">
+    <>
       <section className="vista-actual vista-actual--productos">
         <h1>Productos</h1>
 
@@ -70,6 +70,6 @@ export default function ListaProductos() {
           ))}
         </div>
       </section>
-    </main>
+    </>
   );
 }

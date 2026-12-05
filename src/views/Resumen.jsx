@@ -24,7 +24,7 @@ export default function Resumen() {
   };
 
   return (
-    <main className="shell-main">
+    <>
       <section className="vista-actual">
         <p className="etiqueta">TU DINERO, BAJO CONTROL</p>
         <h2>Resumen</h2>
@@ -104,6 +104,6 @@ export default function Resumen() {
           )}
         </div>
       </section>
-    </main>
+    </>
   );
 }

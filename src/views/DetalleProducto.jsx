@@ -23,36 +23,36 @@ export default function DetalleProducto() {
   // Estado de carga
   if (cargando) {
     return (
-      <main className="shell-main">
+      <>
         <Cargando />
-      </main>
+      </>
     );
   }
 
   // Estado de error
   if (error) {
     return (
-      <main className="shell-main">
+      <>
         <ErrorCarga
           mensaje={error.message}
           onReintentar={reintentar}
         />
-      </main>
+      </>
     );
   }
 
   // Producto inexistente
   if (!producto) {
     return (
-      <main className="shell-main">
+      <>
         <Vacio texto="Ese producto no existe." />
-      </main>
+      </>
     );
   }
 
   // Producto encontrado
   return (
-    <main className="shell-main">
+    <>
       <section className="vista-actual">
         <h1>{producto.titulo}</h1>
 
@@ -93,6 +93,6 @@ export default function DetalleProducto() {
           Volver a productos
         </Link>
       </section>
-    </main>
+    </>
   );
 }

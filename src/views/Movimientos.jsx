@@ -100,7 +100,7 @@ export default function Movimientos() {
   };
 
   return (
-    <main className="shell-main shell-main--movimientos">
+    <>
       <section className="vista-actual vista-actual--movimientos">
         <p className="etiqueta">HISTORIAL FINANCIERO</p>
 
@@ -208,6 +208,6 @@ export default function Movimientos() {
           </div>
         )}
       </section>
-    </main>
+    </>
   );
 }

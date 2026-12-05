@@ -135,7 +135,7 @@ export default function Registrar() {
   };
 
   return (
-    <main className="shell-main">
+    <>
       <section className="vista-actual registrar-vista">
 
         <p className="etiqueta">MIS FINANZAS</p>
@@ -451,6 +451,6 @@ export default function Registrar() {
           </form>
         </div>
       </section>
-    </main>
+    </>
   );
 }
