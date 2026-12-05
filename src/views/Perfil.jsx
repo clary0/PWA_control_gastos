@@ -6,7 +6,7 @@ export default function Perfil() {
   const enLinea = useEnLinea();
 
   return (
-    <main className="shell-main">
+    <>
       <section className="vista-actual">
         <p className="etiqueta">MI CUENTA</p>
         <h2>Mi perfil</h2>
@@ -136,6 +136,6 @@ export default function Perfil() {
         )}
 
       </section>
-    </main>
+    </>
   );
 }
