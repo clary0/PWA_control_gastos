@@ -1,172 +1,39 @@
+import { lazy } from 'react'
+import { Routes, Route, useNavigate } from 'react-router'
 
-import { useLayoutEffect } from 'react'
-import { Routes, Route, useNavigate, useLocation } from 'react-router'
+import AppLayout from './layouts/AppLayout.jsx'
 
-import AppHeader from './components/shell/AppHeader.jsx'
-import useOnlineStatus from './hooks/useOnlineStatus.js'
-import NoEncontrado from './views/noencontrado.jsx'
-import ViewErrorBoundary from './components/shell/ViewErrorBoundary.jsx'
-
-import Resumen from './views/Resumen.jsx'
-import ListaProductos from './views/ListaProductos.jsx'
-import DetalleProducto from './views/DetalleProducto.jsx'
-import Registrar from './views/Registrar.jsx'
-import Movimientos from './views/Movimientos.jsx'
-import Perfil from './views/Perfil.jsx'
-
-import AvisoActualizacion from './components/AvisoActualizacion.jsx'
-
-// Navegación inferior
-function NavegacionInferior() {
-  const navigate = useNavigate()
-  const location = useLocation()
-
-  return (
-    <nav className="shell-nav" aria-label="Navegación principal">
-      <button
-        type="button"
-        className={location.pathname === '/' ? 'activo' : ''}
-        aria-current={location.pathname === '/' ? 'page' : undefined}
-        onClick={() => navigate('/')}
-      >
-        <span aria-hidden="true">📊</span>
-        Resumen
-      </button>
-
-      <button
-        type="button"
-        className={location.pathname === '/registrar' ? 'activo' : ''}
-        aria-current={location.pathname === '/registrar' ? 'page' : undefined}
-        onClick={() => navigate('/registrar')}
-      >
-        <span aria-hidden="true">➕</span>
-        Registrar
-      </button>
-
-      <button
-        type="button"
-        className={location.pathname === '/movimientos' ? 'activo' : ''}
-        aria-current={location.pathname === '/movimientos' ? 'page' : undefined}
-        onClick={() => navigate('/movimientos')}
-      >
-        <span aria-hidden="true">📋</span>
-        Movimientos
-      </button>
-
-      <button
-        type="button"
-        className={location.pathname === '/perfil' ? 'activo' : ''}
-        aria-current={location.pathname === '/perfil' ? 'page' : undefined}
-        onClick={() => navigate('/perfil')}
-      >
-        <span aria-hidden="true">
-          <i className="bi bi-person-circle"></i>
-        </span>
-        Perfil
-      </button>
-    </nav>
-  )
-}
+// Carga diferida de las pantallas
+const Resumen = lazy(() => import('./views/Resumen.jsx'))
+const Registrar = lazy(() => import('./views/Registrar.jsx'))
+const Movimientos = lazy(() => import('./views/Movimientos.jsx'))
+const Perfil = lazy(() => import('./views/Perfil.jsx'))
+const ListaProductos = lazy(() => import('./views/ListaProductos.jsx'))
+const DetalleProducto = lazy(() => import('./views/DetalleProducto.jsx'))
+const NoEncontrado = lazy(() => import('./views/noencontrado.jsx'))
 
 // Página no encontrada
 function PaginaNoEncontrada() {
   const navigate = useNavigate()
 
   return (
-    <main className="shell-main">
-      <NoEncontrado volverInicio={() => navigate('/')} />
-    </main>
+    <NoEncontrado volverInicio={() => navigate('/')} />
   )
 }
 
-// Aplicación principal
-function App() {
-  const enLinea = useOnlineStatus()
-
-  useLayoutEffect(() => {
-    document.getElementById('pre-shell')?.remove()
-  }, [])
-
+// Rutas principales
+export default function App() {
   return (
-    <div className="app-shell">
-      <AppHeader enLinea={enLinea} />
-
-      {!enLinea && (
-        <div className="aviso-conexion" role="status">
-          No tienes conexión de red. Algunas funciones podrían no estar
-          disponibles.
-        </div>
-      )}
-
-      {/* Rutas de la aplicación */}
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <ViewErrorBoundary>
-              <Resumen />
-            </ViewErrorBoundary>
-          }
-        />
-
-        <Route
-          path="/registrar"
-          element={
-            <ViewErrorBoundary>
-              <Registrar />
-            </ViewErrorBoundary>
-          }
-        />
-
-        <Route
-          path="/movimientos"
-          element={
-            <ViewErrorBoundary>
-              <Movimientos />
-            </ViewErrorBoundary>
-          }
-        />
-
-        <Route
-          path="/perfil"
-          element={
-            <ViewErrorBoundary>
-              <Perfil />
-            </ViewErrorBoundary>
-          }
-        />
-
-        <Route
-          path="/productos"
-          element={
-            <ViewErrorBoundary>
-              <ListaProductos />
-            </ViewErrorBoundary>
-          }
-        />
-
-        <Route
-          path="/productos/:id"
-          element={
-            <ViewErrorBoundary>
-              <DetalleProducto />
-            </ViewErrorBoundary>
-          }
-        />
-
-        <Route
-          path="*"
-          element={<PaginaNoEncontrada />}
-        />
-      </Routes>
-
-      {/* Navegación inferior */}
-      <NavegacionInferior />
-
-      {/* Aviso de actualización de la PWA */}
-      <AvisoActualizacion />
-    </div>
+    <Routes>
+      <Route element={<AppLayout />}>
+        <Route path="/" element={<Resumen />} />
+        <Route path="/registrar" element={<Registrar />} />
+        <Route path="/movimientos" element={<Movimientos />} />
+        <Route path="/perfil" element={<Perfil />} />
+        <Route path="/productos" element={<ListaProductos />} />
+        <Route path="/productos/:id" element={<DetalleProducto />} />
+        <Route path="*" element={<PaginaNoEncontrada />} />
+      </Route>
+    </Routes>
   )
 }
-
-export default App
