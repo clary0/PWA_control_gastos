@@ -9,18 +9,32 @@
 
   --bs-link-color: #1e4938;
   --bs-link-color-rgb: 30, 73, 56;
+
+  --fondo: #f4f7f5;
+  --borde: #e1e9e3;
+  --texto-secundario: #65736a;
+  --verde-claro: #e6f1e9;
+  --verde-acento: #28764e;
+  --rojo: #b9382f;
 }
 
-/* Configuración general */
+/* ========================================
+   CONFIGURACIÓN GENERAL
+   ======================================== */
 
 * {
   box-sizing: border-box;
 }
 
+html,
 body {
+  min-height: 100%;
   margin: 0;
+}
+
+body {
   font-family: Arial, sans-serif;
-  background: #f4f7f5;
+  background: var(--fondo);
   color: #26352d;
 }
 
@@ -80,29 +94,37 @@ body {
 }
 
 /* ========================================
-   ÁREA PRINCIPAL DE LA APLICACIÓN
+   CONTENEDOR PRINCIPAL
+   TODAS LAS PÁGINAS A ANCHO COMPLETO
    ======================================== */
 
 .shell-main {
   flex: 1;
   width: 100%;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 24px 18px;
+  max-width: none;
+  margin: 0;
+  padding: 24px 32px;
   padding-bottom: calc(var(--alto-nav) + 1rem);
+  box-sizing: border-box;
 }
 
+/* Contenido de las páginas */
+
 .vista-actual {
-  background: white;
-  border: 1px solid #e1e9e3;
-  border-radius: 12px;
-  padding: 24px;
+  width: 100%;
+  min-width: 0;
   min-height: 240px;
+  padding: 24px;
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
   box-shadow: 0 3px 10px #1e49380a;
 }
 
+/* Títulos y textos */
+
 .etiqueta {
-  color: #28764e;
+  color: var(--verde-acento);
   font-size: 11px;
   font-weight: bold;
   letter-spacing: 1px;
@@ -115,29 +137,34 @@ body {
 }
 
 .vista-actual p {
-  color: #65736a;
+  color: var(--texto-secundario);
   line-height: 1.5;
 }
 
+/* Área de contenido */
+
 .area-contenido {
+  width: 100%;
+  min-width: 0;
   margin-top: 24px;
   padding: 28px 16px;
   border: 1px dashed #b9cbbf;
   border-radius: 8px;
-  background: #f4f7f5;
-  color: #65736a;
+  background: var(--fondo);
+  color: var(--texto-secundario);
   text-align: center;
 }
 
 /* ========================================
-   ESTADO DE CARGA: SKELETONS
+   ESTADOS DE CARGA: SKELETONS
    ======================================== */
 
 .estado-carga {
+  width: 100%;
   padding: 24px;
   background: white;
   border-radius: 12px;
-  border: 1px solid #e1e9e3;
+  border: 1px solid var(--borde);
 }
 
 .skeleton {
@@ -177,10 +204,11 @@ body {
    ======================================== */
 
 .mensaje-error {
-  background: white;
-  border-left: 4px solid #b9382f;
-  border-radius: 10px;
+  width: 100%;
   padding: 24px;
+  background: white;
+  border-left: 4px solid var(--rojo);
+  border-radius: 10px;
 }
 
 .mensaje-error h2 {
@@ -193,11 +221,11 @@ button {
 }
 
 .mensaje-error button {
+  padding: 10px 16px;
   background: var(--gastos);
   color: white;
   border: none;
   border-radius: 7px;
-  padding: 10px 16px;
 }
 
 /* ========================================
@@ -213,11 +241,11 @@ button {
 }
 
 .pagina-no-encontrada button {
+  padding: 10px 16px;
   background: var(--gastos);
   color: white;
   border: 1px solid var(--gastos);
   border-radius: 7px;
-  padding: 10px 16px;
 }
 
 .pagina-no-encontrada button:hover {
@@ -237,7 +265,7 @@ button {
   padding: 10px;
   padding-bottom: max(10px, env(safe-area-inset-bottom));
   background: white;
-  border-top: 1px solid #e1e9e3;
+  border-top: 1px solid var(--borde);
   position: sticky;
   bottom: 0;
   z-index: 10;
@@ -254,7 +282,7 @@ button {
   border: none;
   border-radius: 9px;
   background: transparent;
-  color: #65736a;
+  color: var(--texto-secundario);
   font-size: 12px;
   line-height: 1.1;
 }
@@ -264,14 +292,13 @@ button {
 }
 
 .shell-nav button.activo {
-  background: #e6f1e9;
-  color: #28764e;
+  background: var(--verde-claro);
+  color: var(--verde-acento);
   font-weight: bold;
 }
 
 /* ========================================
-   BOTONES CON EL COLOR DEL EQUIPO
-   Para usar con clases de Bootstrap
+   BOTONES PERSONALIZADOS
    ======================================== */
 
 .bg-gastos {
@@ -298,18 +325,459 @@ button {
 }
 
 /* ========================================
-   ACCESIBILIDAD: FOCO DEL TECLADO
+   ACCESIBILIDAD
    ======================================== */
 
 .shell-nav button:focus-visible,
 .mensaje-error button:focus-visible,
 .pagina-no-encontrada button:focus-visible {
-  outline: 2px solid #28764e;
+  outline: 2px solid var(--verde-acento);
   outline-offset: 3px;
 }
 
 /* ========================================
-   DISEÑO ADAPTABLE A MÓVILES
+   PÁGINA DE RESUMEN
+   ======================================== */
+
+.tarjetas-resumen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.tarjeta-financiera {
+  min-width: 0;
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.tarjeta-financiera i {
+  font-size: 28px;
+}
+
+.tarjeta-financiera h3 {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--texto-secundario);
+}
+
+.tarjeta-financiera p {
+  margin-bottom: 0;
+  font-size: 23px;
+  font-weight: bold;
+  color: var(--gastos);
+  overflow-wrap: anywhere;
+}
+
+.icono-ingreso {
+  color: var(--verde-acento);
+}
+
+.icono-gasto {
+  color: var(--rojo);
+}
+
+.tarjeta-financiera.disponible {
+  grid-column: 1 / -1;
+  background: var(--verde-claro);
+}
+
+.tarjeta-financiera.disponible i {
+  color: var(--verde-acento);
+}
+
+.tarjeta-financiera.disponible small {
+  color: #52685a;
+}
+
+.movimientos-recientes {
+  margin-top: 24px;
+  background: white;
+}
+
+.movimientos-recientes h3 {
+  color: var(--gastos);
+  font-size: 17px;
+}
+
+/* ========================================
+   PÁGINA DE PRODUCTOS
+   ======================================== */
+
+.shell-main--productos {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px 32px;
+  padding-bottom: calc(var(--alto-nav) + 1rem);
+}
+
+.vista-actual--productos {
+  width: 100%;
+  min-height: 100%;
+  padding: 12px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.vista-actual--productos h1 {
+  color: var(--gastos);
+  margin-bottom: 24px;
+}
+
+/* ========================================
+   PÁGINA DE MOVIMIENTOS
+   ======================================== */
+
+.shell-main--movimientos {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px 32px;
+  padding-bottom: calc(var(--alto-nav) + 1rem);
+}
+
+.vista-actual--movimientos {
+  width: 100%;
+  min-height: 100%;
+  padding: 24px;
+}
+
+.vista-actual--movimientos .area-contenido {
+  width: 100%;
+  padding: 20px;
+  text-align: left;
+}
+
+.tabla-movimientos {
+  width: 100%;
+  min-width: 900px;
+  margin-bottom: 0;
+}
+
+.tabla-movimientos th,
+.tabla-movimientos td {
+  padding: 14px 12px;
+  vertical-align: middle;
+}
+
+.tabla-movimientos thead th {
+  background: var(--verde-claro);
+  color: var(--gastos);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.tabla-movimientos tbody tr:hover {
+  background: var(--fondo);
+}
+
+.vista-actual--movimientos .table-responsive {
+  width: 100%;
+}
+
+.vista-actual--movimientos .table {
+  margin-bottom: 0;
+}
+
+/* ========================================
+   PÁGINA: REGISTRAR MOVIMIENTO
+   ======================================== */
+
+.registrar-vista {
+  width: 100%;
+}
+
+.registrar-descripcion {
+  margin-bottom: 24px;
+}
+
+.registrar-contenido {
+  width: 100%;
+  padding: 28px;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+
+.registrar-formulario {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.registrar-grupo {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.registrar-label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--gastos);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.registrar-label i {
+  margin-right: 8px;
+  color: var(--verde-acento);
+}
+
+.registrar-tipos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.registrar-tipo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 105px;
+  padding: 18px;
+  color: var(--gastos);
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  font-size: 15px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.registrar-tipo i {
+  font-size: 28px;
+}
+
+.registrar-tipo:hover {
+  border-color: var(--verde-acento);
+  background: var(--verde-claro);
+}
+
+.registrar-tipo.seleccionado {
+  border: 2px solid var(--verde-acento);
+  background: var(--verde-claro);
+  font-weight: 700;
+}
+
+.registrar-control {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  color: #26352d;
+  background: white;
+  border: 1px solid #ced9d1;
+  border-radius: 7px;
+  font: inherit;
+}
+
+.registrar-control:focus {
+  outline: none;
+  border-color: var(--verde-acento);
+  box-shadow: 0 0 0 3px #28764e20;
+}
+
+.registrar-control:disabled {
+  background: #edf1ee;
+  cursor: not-allowed;
+}
+
+.registrar-ayuda {
+  display: block;
+  margin-top: 8px;
+  color: var(--texto-secundario);
+  font-size: 12px;
+}
+
+.registrar-alerta,
+.registrar-error {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 13px;
+  color: #8a2923;
+  background: #fff0ee;
+  border: 1px solid #f1cbc7;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.registrar-reintentar {
+  padding: 0;
+  color: var(--gastos);
+  background: transparent;
+  border: none;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.registrar-producto,
+.registrar-vista-previa {
+  margin-bottom: 24px;
+  padding: 20px;
+  text-align: center;
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+}
+
+.registrar-producto-titulo {
+  margin-bottom: 14px;
+  color: var(--texto-secundario);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.registrar-producto-imagen {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 170px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.registrar-producto-nombre {
+  margin: 14px 0 5px;
+  color: #26352d;
+  font-weight: 600;
+}
+
+.registrar-producto-precio {
+  margin: 0;
+  color: var(--verde-acento);
+  font-weight: 700;
+}
+
+
+.registrar-fotografia {
+  display: block;
+  width: 150px;
+  height: 150px;
+  max-width: 100%;
+  margin: 12px auto;
+  padding: 5px;
+  background: #f4f7f5;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+
+.registrar-quitar-foto {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  color: #a52e28;
+  background: white;
+  border: 1px solid #e4b9b5;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.registrar-quitar-foto:hover {
+  background: #fff0ee;
+}
+
+.registrar-cantidad {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: stretch;
+}
+
+.registrar-cantidad > span {
+  display: flex;
+  align-items: center;
+  padding: 0 13px;
+  color: var(--texto-secundario);
+  background: #edf1ee;
+  border: 1px solid #ced9d1;
+  font-weight: 600;
+}
+
+.registrar-cantidad > span:first-child {
+  border-radius: 7px 0 0 7px;
+}
+
+.registrar-cantidad > span:last-child {
+  border-radius: 0 7px 7px 0;
+}
+
+.registrar-cantidad .registrar-control {
+  border-radius: 0;
+}
+
+.registrar-error {
+  margin-bottom: 20px;
+}
+
+.registrar-guardar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 18px;
+  color: white;
+  background: var(--gastos);
+  border: 1px solid var(--gastos);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.registrar-guardar:hover {
+  background: #143528;
+}
+
+.registrar-tipo:focus-visible,
+.registrar-guardar:focus-visible,
+.registrar-quitar-foto:focus-visible,
+.registrar-reintentar:focus-visible {
+  outline: 2px solid var(--verde-acento);
+  outline-offset: 3px;
+}
+
+.imagen-error-oculta {
+  display: none;
+}
+
+/* ========================================
+   DISEÑO ADAPTABLE A TABLETAS
+   ======================================== */
+
+@media (max-width: 768px) {
+  .shell-main {
+    padding: 20px 18px;
+    padding-bottom: calc(var(--alto-nav) + 1rem);
+  }
+
+  .shell-main--productos,
+  .shell-main--movimientos {
+    padding: 20px 18px;
+    padding-bottom: calc(var(--alto-nav) + 1rem);
+  }
+
+  .vista-actual {
+    padding: 20px;
+  }
+}
+
+/* ========================================
+   DISEÑO ADAPTABLE A CELULARES
    ======================================== */
 
 @media (max-width: 480px) {
@@ -318,8 +786,31 @@ button {
     padding-bottom: calc(var(--alto-nav) + 1rem);
   }
 
+  .shell-main--productos,
+  .shell-main--movimientos {
+    padding: 16px 12px;
+    padding-bottom: calc(var(--alto-nav) + 1rem);
+  }
+
   .vista-actual {
     padding: 18px;
+  }
+
+  .vista-actual--productos {
+    padding: 4px;
+  }
+
+  .vista-actual--movimientos {
+    padding: 18px;
+  }
+
+  .vista-actual--movimientos .area-contenido {
+    padding: 12px;
+  }
+
+  .tabla-movimientos th,
+  .tabla-movimientos td {
+    padding: 10px;
   }
 
   .estado {
@@ -337,85 +828,7 @@ button {
     padding: 10px 3px;
     font-size: 11px;
   }
-}
 
-/* ========================================
-   RESPETAR LA PREFERENCIA DE MOVIMIENTO
-   ======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .skeleton {
-    animation: none;
-  }
-}
-
-
-
-/* Página de resumen */
-.tarjetas-resumen {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 24px;
-}
-
-.tarjeta-financiera {
-  background: #ffffff;
-  border: 1px solid #e1e9e3;
-  border-radius: 12px;
-  padding: 20px;
-}
-
-.tarjeta-financiera i {
-  font-size: 28px;
-}
-
-.tarjeta-financiera h3 {
-  margin-top: 12px;
-  font-size: 15px;
-  color: #65736a;
-}
-
-.tarjeta-financiera p {
-  margin-bottom: 0;
-  font-size: 23px;
-  font-weight: bold;
-  color: #1e4938;
-  overflow-wrap: anywhere;
-}
-
-.icono-ingreso {
-  color: #28764e;
-}
-
-.icono-gasto {
-  color: #b9382f;
-}
-
-.tarjeta-financiera.disponible {
-  grid-column: 1 / -1;
-  background: #e6f1e9;
-}
-
-.tarjeta-financiera.disponible i {
-  color: #28764e;
-}
-
-.tarjeta-financiera.disponible small {
-  color: #52685a;
-}
-
-.movimientos-recientes {
-  margin-top: 24px;
-  background: #ffffff;
-}
-
-.movimientos-recientes h3 {
-  color: #1e4938;
-  font-size: 17px;
-}
-
-@media (max-width: 480px) {
   .tarjetas-resumen {
     grid-template-columns: 1fr;
   }
@@ -423,45 +836,28 @@ button {
   .tarjeta-financiera.disponible {
     grid-column: auto;
   }
+
+  .registrar-contenido {
+    padding: 18px 14px;
+  }
+
+  .registrar-tipo {
+    min-height: 90px;
+    padding: 13px;
+  }
+
+  .registrar-producto,
+  .registrar-vista-previa {
+    padding: 14px;
+  }
 }
 
 /* ========================================
-   PÁGINA DE PRODUCTOS - ANCHO COMPLETO
+   RESPETAR PREFERENCIA DE MOVIMIENTO
    ======================================== */
 
-.shell-main--productos {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 24px 32px;
-  padding-bottom: calc(var(--alto-nav) + 1rem);
-  box-sizing: border-box;
-}
-
-.vista-actual--productos {
-  width: 100%;
-  min-height: 100%;
-  padding: 12px;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  box-sizing: border-box;
-}
-
-.vista-actual--productos h1 {
-  color: var(--gastos);
-  margin-bottom: 24px;
-}
-
-/* Adaptación a celulares */
-@media (max-width: 480px) {
-  .shell-main--productos {
-    padding: 16px 12px;
-    padding-bottom: calc(var(--alto-nav) + 1rem);
-  }
-
-  .vista-actual--productos {
-    padding: 4px;
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
   }
 }
