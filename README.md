@@ -17,21 +17,6 @@ La aplicación está desarrollada con React y Vite, e integra Firebase para la a
 - **Captura de fotografías:** permite asociar fotografías a determinados movimientos.
 - **Diseño adaptable:** interfaz responsive para dispositivos móviles y computadoras.
 
-## 🛠️ Tecnologías utilizadas
-
-| Tecnología | Uso 
-
-| React | Desarrollo de interfaces 
-| Vite | Herramienta de desarrollo y compilación 
-| JavaScript | Lógica de la aplicación 
-| Bootstrap | Diseño y estilos 
-| Bootstrap Icons | Iconografía 
-| Firebase Authentication | Autenticación de usuarios 
-| Firebase Firestore | Almacenamiento y sincronización de datos
-| IndexedDB | Almacenamiento local 
-| DummyJSON | Consumo de API externa
-| Cloudinary | Servicio de almacenamiento de imágenes (integración opcional)
-
 ## 📋 Requisitos previos
 
 Para ejecutar el proyecto localmente necesitas:
