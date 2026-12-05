@@ -271,7 +271,8 @@ button {
   z-index: 10;
 }
 
-.shell-nav button {
+.shell-nav button,
+.shell-nav a {
   flex: 1;
   max-width: 180px;
   display: flex;
@@ -287,11 +288,17 @@ button {
   line-height: 1.1;
 }
 
-.shell-nav button span {
+.shell-nav a {
+  text-decoration: none;
+}
+
+.shell-nav button span,
+.shell-nav a span {
   font-size: 21px;
 }
 
-.shell-nav button.activo {
+.shell-nav button.activo,
+.shell-nav a.activo {
   background: var(--verde-claro);
   color: var(--verde-acento);
   font-weight: bold;
@@ -329,6 +336,7 @@ button {
    ======================================== */
 
 .shell-nav button:focus-visible,
+.shell-nav a:focus-visible,
 .mensaje-error button:focus-visible,
 .pagina-no-encontrada button:focus-visible {
   outline: 2px solid var(--verde-acento);
@@ -824,7 +832,8 @@ button {
     padding-right: 6px;
   }
 
-  .shell-nav button {
+  .shell-nav button,
+  .shell-nav a {
     padding: 10px 3px;
     font-size: 11px;
   }
