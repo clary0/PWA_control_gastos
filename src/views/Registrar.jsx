@@ -10,39 +10,44 @@ export default function Registrar() {
   const navigate = useNavigate();
   const { agregar } = useMovimientos();
 
-  const { datos, cargando, error, reintentar } = useListaProductos();
+  const {
+    datos,
+    cargando,
+    error,
+    reintentar,
+  } = useListaProductos();
 
   const productos = datos?.productos ?? [];
 
-  // Obtener la fecha actual.
   const obtenerFechaActual = () => {
-    const fechaActual = new Date();
-    const anio = fechaActual.getFullYear();
-    const mes = String(fechaActual.getMonth() + 1).padStart(2, '0');
-    const dia = String(fechaActual.getDate()).padStart(2, '0');
+    const fecha = new Date();
+    const anio = fecha.getFullYear();
+    const mes = String(fecha.getMonth() + 1).padStart(2, '0');
+    const dia = String(fecha.getDate()).padStart(2, '0');
 
     return `${anio}-${mes}-${dia}`;
   };
 
-  // Estados del formulario.
   const [tipo, setTipo] = useState('ingreso');
   const [concepto, setConcepto] = useState('');
   const [cantidad, setCantidad] = useState('');
   const [fecha, setFecha] = useState(obtenerFechaActual());
   const [mensaje, setMensaje] = useState('');
 
-  // Estados de productos y fotografías.
+  // Producto seleccionado de la API.
   const [productoSeleccionado, setProductoSeleccionado] = useState('');
   const [productoDetalle, setProductoDetalle] = useState(null);
+
+  // Fotografía del gasto.
   const [fotografia, setFotografia] = useState(null);
 
-  // Crear vista previa de la fotografía.
+  // Crear la URL de vista previa de la fotografía.
   const vistaPrevia = useMemo(
-    () => (fotografia ? URL.createObjectURL(fotografia) : ''),
+    () => fotografia ? URL.createObjectURL(fotografia) : '',
     [fotografia]
   );
 
-  // Liberar la URL de la fotografía cuando ya no se utiliza.
+  // Liberar la URL cuando cambie la fotografía o se desmonte el componente.
   useEffect(() => {
     return () => {
       if (vistaPrevia) {
@@ -51,15 +56,13 @@ export default function Registrar() {
     };
   }, [vistaPrevia]);
 
-  // Seleccionar un producto de la API.
+  // Seleccionar producto de la API.
   const manejarProducto = (e) => {
     const id = e.target.value;
 
     setProductoSeleccionado(id);
 
-    const producto = productos.find(
-      (p) => String(p.id) === id
-    );
+    const producto = productos.find((p) => p.id === id);
 
     if (producto) {
       setProductoDetalle(producto);
@@ -70,17 +73,6 @@ export default function Registrar() {
       setConcepto('');
       setCantidad('');
     }
-  };
-
-  // Cambiar entre ingreso y gasto.
-  const manejarTipo = (nuevoTipo) => {
-    setTipo(nuevoTipo);
-    setProductoSeleccionado('');
-    setProductoDetalle(null);
-    setConcepto('');
-    setCantidad('');
-    setFotografia(null);
-    setMensaje('');
   };
 
   // Guardar movimiento y fotografía.
@@ -99,6 +91,7 @@ export default function Registrar() {
     }
 
     try {
+      // Registrar el movimiento y obtener su ID.
       const id = await agregar({
         tipo,
         concepto: concepto.trim(),
@@ -108,16 +101,15 @@ export default function Registrar() {
       });
 
       if (!id) {
-        setMensaje(
-          'No se pudo registrar el movimiento. Revisa tu sesión.'
-        );
+        setMensaje('No se pudo registrar el movimiento. Revisa tu sesión.');
         return;
       }
 
-      // Guardar fotografía del gasto.
       if (tipo === 'gasto' && fotografia) {
+        // Guardar una copia local de la fotografía.
         await guardarFotografia(id, fotografia);
 
+        // Agregar la fotografía a la cola de Cloudinary.
         if (imagenesActivas) {
           await guardarImagenPendiente(id, fotografia);
         }
@@ -127,329 +119,248 @@ export default function Registrar() {
       navigate('/movimientos');
     } catch (error) {
       console.error('Error al guardar el movimiento:', error);
-
-      setMensaje(
-        'No se pudo guardar el movimiento o su fotografía. Inténtalo nuevamente.'
-      );
+      setMensaje('No se pudo guardar el movimiento o su fotografía. Inténtalo nuevamente.');
     }
+  };
+
+  // Cambiar tipo de movimiento.
+  const manejarTipo = (e) => {
+    const nuevoTipo = e.target.value;
+
+    setTipo(nuevoTipo);
+    setProductoSeleccionado('');
+    setProductoDetalle(null);
+    setConcepto('');
+    setCantidad('');
+    setFotografia(null);
+    setMensaje('');
   };
 
   return (
     <main className="shell-main">
-      <section className="vista-actual registrar-vista">
+      <section className="vista-actual">
+        <p className="etiqueta">CONTROL DE TUS FINANZAS</p>
 
-        <p className="etiqueta">MIS FINANZAS</p>
+        <h2>Registrar movimiento</h2>
 
-        <h2>Nuevo movimiento</h2>
+        <p>Ingresa los datos del movimiento que deseas guardar.</p>
 
-        <p className="registrar-descripcion">
-          Registra tus ingresos y gastos fácilmente.
-        </p>
+        <form onSubmit={manejarEnvio}>
+          <div className="mb-3">
+            <label htmlFor="tipo" className="form-label">
+              Tipo de movimiento
+            </label>
 
-        <div className="registrar-contenido">
+            <select
+              id="tipo"
+              className="form-select"
+              value={tipo}
+              onChange={manejarTipo}
+            >
+              <option value="ingreso">Ingreso</option>
+              <option value="gasto">Gasto</option>
+            </select>
+          </div>
 
-          <form
-            onSubmit={manejarEnvio}
-            className="registrar-formulario"
-          >
+          {tipo === 'gasto' && (
+            <>
+              <div className="mb-3">
+                <label htmlFor="producto" className="form-label">
+                  Seleccionar producto
+                </label>
 
-            {/* Tipo de movimiento */}
-            <div className="registrar-grupo">
+                {cargando && (
+                  <p className="text-secondary">
+                    Cargando productos...
+                  </p>
+                )}
 
-              <label className="registrar-label">
-                Tipo de movimiento
-              </label>
+                {error && (
+                  <div className="alert alert-warning" role="alert">
+                    No se pudieron cargar los productos.
 
-              <div className="registrar-tipos">
+                    <button
+                      type="button"
+                      className="btn btn-link"
+                      onClick={reintentar}
+                    >
+                      Intentar nuevamente
+                    </button>
+                  </div>
+                )}
 
-                <button
-                  type="button"
-                  className={`registrar-tipo ${
-                    tipo === 'ingreso' ? 'seleccionado' : ''
-                  }`}
-                  onClick={() => manejarTipo('ingreso')}
-                >
-                  <i className="bi bi-arrow-down-circle"></i>
-                  <span>Ingreso</span>
-                </button>
-
-                <button
-                  type="button"
-                  className={`registrar-tipo ${
-                    tipo === 'gasto' ? 'seleccionado' : ''
-                  }`}
-                  onClick={() => manejarTipo('gasto')}
-                >
-                  <i className="bi bi-arrow-up-circle"></i>
-                  <span>Gasto</span>
-                </button>
-
-              </div>
-            </div>
-
-            {/* Opciones para gastos */}
-            {tipo === 'gasto' && (
-              <>
-
-                {/* Seleccionar producto */}
-                <div className="registrar-grupo">
-
-                  <label
-                    htmlFor="producto"
-                    className="registrar-label"
+                {!cargando && !error && (
+                  <select
+                    id="producto"
+                    className="form-select"
+                    value={productoSeleccionado}
+                    onChange={manejarProducto}
+                    disabled={!productos.length}
                   >
-                    <i className="bi bi-bag"></i>
-                    Seleccionar producto
-                  </label>
+                    <option value="">
+                      Selecciona un producto...
+                    </option>
 
-                  {cargando && (
-                    <p className="registrar-ayuda">
-                      Cargando productos...
-                    </p>
-                  )}
-
-                  {error && (
-                    <div
-                      className="registrar-alerta"
-                      role="alert"
-                    >
-                      <span>
-                        No se pudieron cargar los productos.
-                      </span>
-
-                      <button
-                        type="button"
-                        className="registrar-reintentar"
-                        onClick={reintentar}
-                      >
-                        Intentar nuevamente
-                      </button>
-                    </div>
-                  )}
-
-                  {!cargando && !error && (
-                    <select
-                      id="producto"
-                      className="registrar-control"
-                      value={productoSeleccionado}
-                      onChange={manejarProducto}
-                      disabled={!productos.length}
-                    >
-                      <option value="">
-                        Selecciona un producto...
+                    {productos.map((producto) => (
+                      <option key={producto.id} value={producto.id}>
+                        {producto.titulo} - ${producto.precio}
                       </option>
+                    ))}
+                  </select>
+                )}
 
-                      {productos.map((producto) => (
-                        <option
-                          key={producto.id}
-                          value={producto.id}
-                        >
-                          {producto.titulo} - ${producto.precio}
-                        </option>
-                      ))}
-                    </select>
-                  )}
+                <small className="text-secondary">
+                  Los productos se obtienen desde la API DummyJSON.
+                </small>
+              </div>
 
-                  <small className="registrar-ayuda">
-                    Productos obtenidos desde DummyJSON.
-                  </small>
-
-                </div>
-
-                {/* Detalles del producto seleccionado */}
-                {productoDetalle && (
-                  <div className="registrar-producto">
-
-                    <p className="registrar-producto-titulo">
-                      PRODUCTO SELECCIONADO
-                    </p>
+              {/* Mostrar la imagen del producto seleccionado. */}
+              {productoDetalle && (
+                <div className="card mb-3">
+                  <div className="card-body text-center">
+                    <h3 className="h6">Producto seleccionado</h3>
 
                     {productoDetalle.imagen ? (
                       <img
                         src={productoDetalle.imagen}
                         alt={productoDetalle.titulo}
-                        className="registrar-producto-imagen"
+                        className="img-fluid rounded"
+                        style={{
+                          height: '180px',
+                          maxWidth: '100%',
+                          objectFit: 'contain',
+                        }}
                         onError={(e) => {
-                          e.currentTarget.classList.add(
-                            'imagen-error-oculta'
-                          );
+                          e.currentTarget.style.display = 'none';
                         }}
                       />
                     ) : (
-                      <p className="registrar-ayuda">
+                      <p className="text-secondary">
                         Este producto no tiene una imagen disponible.
                       </p>
                     )}
 
-                    <p className="registrar-producto-nombre">
+                    <p className="fw-semibold mt-2 mb-1">
                       {productoDetalle.titulo}
                     </p>
 
-                    <p className="registrar-producto-precio">
+                    <p className="text-success mb-0">
                       ${productoDetalle.precio}
                     </p>
-
                   </div>
-                )}
+                </div>
+              )}
 
-                {/* Fotografía del gasto */}
-                <div className="registrar-grupo">
+              <div className="mb-3">
+                <label htmlFor="fotografia" className="form-label">
+                  <i className="bi bi-camera me-2"></i>
+                  Fotografía del gasto
+                </label>
 
-                  <label
-                    htmlFor="fotografia"
-                    className="registrar-label"
-                  >
-                    <i className="bi bi-camera"></i>
-                    Fotografía del gasto
-                  </label>
+                <input
+                  id="fotografia"
+                  type="file"
+                  className="form-control"
+                  accept="image/*"
+                  capture="environment"
+                  onChange={(e) => {
+                    setFotografia(e.target.files?.[0] ?? null);
+                  }}
+                />
 
-                  <input
-                    id="fotografia"
-                    type="file"
-                    className="registrar-control"
-                    accept="image/*"
-                    capture="environment"
-                    onChange={(e) => {
-                      setFotografia(e.target.files?.[0] ?? null);
+                <small className="text-secondary">
+                  Puedes tomar una foto con tu cámara o seleccionar una imagen.
+                </small>
+              </div>
+
+              {vistaPrevia && (
+                <div className="mb-3">
+                  <p className="fw-semibold">Vista previa:</p>
+
+                  <img
+                    src={vistaPrevia}
+                    alt="Fotografía del gasto"
+                    className="img-fluid rounded"
+                    style={{
+                      maxHeight: '220px',
+                      objectFit: 'contain',
                     }}
                   />
 
-                  <small className="registrar-ayuda">
-                    Toma una fotografía o selecciona una imagen.
-                  </small>
-
+                  <button
+                    type="button"
+                    className="btn btn-outline-danger btn-sm d-block mt-2"
+                    onClick={() => {
+                      setFotografia(null);
+                    }}
+                  >
+                    Quitar fotografía
+                  </button>
                 </div>
+              )}
+            </>
+          )}
 
-                {/* Vista previa de la fotografía */}
-                {vistaPrevia && (
-                  <div className="registrar-vista-previa">
+          <div className="mb-3">
+            <label htmlFor="concepto" className="form-label">
+              Concepto
+            </label>
 
-                    <p className="registrar-label">
-                      <i className="bi bi-image"></i>
-                      Vista previa
-                    </p>
+            <input
+              id="concepto"
+              type="text"
+              className="form-control"
+              placeholder="Ej. Pago de sueldo, comida..."
+              value={concepto}
+              onChange={(e) => setConcepto(e.target.value)}
+              maxLength={100}
+              required
+            />
+          </div>
 
-                    <img
-                      src={vistaPrevia}
-                      alt="Fotografía del gasto"
-                      className="registrar-fotografia"
-                    />
+          <div className="mb-3">
+            <label htmlFor="cantidad" className="form-label">
+              Cantidad (MXN)
+            </label>
 
-                    <button
-                      type="button"
-                      className="registrar-quitar-foto"
-                      onClick={() => setFotografia(null)}
-                    >
-                      <i className="bi bi-trash"></i>
-                      Quitar fotografía
-                    </button>
+            <input
+              id="cantidad"
+              type="number"
+              className="form-control"
+              placeholder="Ej. 500"
+              value={cantidad}
+              onChange={(e) => setCantidad(e.target.value)}
+              min="0.01"
+              step="0.01"
+              required
+            />
+          </div>
 
-                  </div>
-                )}
+          <div className="mb-3">
+            <label htmlFor="fecha" className="form-label">
+              Fecha
+            </label>
 
-              </>
-            )}
+            <input
+              id="fecha"
+              type="date"
+              className="form-control"
+              value={fecha}
+              onChange={(e) => setFecha(e.target.value)}
+              required
+            />
+          </div>
 
-            {/* Concepto */}
-            <div className="registrar-grupo">
-
-              <label
-                htmlFor="concepto"
-                className="registrar-label"
-              >
-                <i className="bi bi-pencil"></i>
-                Concepto
-              </label>
-
-              <input
-                id="concepto"
-                type="text"
-                className="registrar-control"
-                placeholder="Ej. Pago de sueldo, comida..."
-                value={concepto}
-                onChange={(e) => setConcepto(e.target.value)}
-                maxLength={100}
-                required
-              />
-
+          {mensaje && (
+            <div className="alert alert-danger" role="alert">
+              {mensaje}
             </div>
+          )}
 
-            {/* Cantidad */}
-            <div className="registrar-grupo">
-
-              <label
-                htmlFor="cantidad"
-                className="registrar-label"
-              >
-                <i className="bi bi-currency-dollar"></i>
-                Cantidad (MXN)
-              </label>
-
-              <div className="registrar-cantidad">
-
-                <span>$</span>
-
-                <input
-                  id="cantidad"
-                  type="number"
-                  className="registrar-control"
-                  placeholder="0.00"
-                  value={cantidad}
-                  onChange={(e) => setCantidad(e.target.value)}
-                  min="0.01"
-                  step="0.01"
-                  required
-                />
-
-                <span>MXN</span>
-
-              </div>
-            </div>
-
-            {/* Fecha */}
-            <div className="registrar-grupo">
-
-              <label
-                htmlFor="fecha"
-                className="registrar-label"
-              >
-                <i className="bi bi-calendar3"></i>
-                Fecha
-              </label>
-
-              <input
-                id="fecha"
-                type="date"
-                className="registrar-control"
-                value={fecha}
-                onChange={(e) => setFecha(e.target.value)}
-                required
-              />
-
-            </div>
-
-            {/* Mensaje de validación */}
-            {mensaje && (
-              <div
-                className="registrar-error"
-                role="alert"
-              >
-                <i className="bi bi-exclamation-circle"></i>
-                {mensaje}
-              </div>
-            )}
-
-            {/* Botón para guardar */}
-            <button
-              type="submit"
-              className="registrar-guardar"
-            >
-              <i className="bi bi-check-circle"></i>
-              Guardar movimiento
-            </button>
-
-          </form>
-        </div>
+          <button type="submit" className="btn btn-success w-100">
+            Guardar movimiento
+          </button>
+        </form>
       </section>
     </main>
   );
