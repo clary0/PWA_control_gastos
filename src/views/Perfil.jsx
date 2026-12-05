@@ -12,9 +12,10 @@ export default function Perfil() {
         <h2>Mi perfil</h2>
 
         {!usuario ? (
-          <div className="area-contenido text-center p-4">
-            <i className="bi bi-person-circle fs-1 text-secondary"></i>
-            <p className="mt-3 mb-0">
+          <div className="perfil-cargando">
+            <i className="bi bi-person-circle perfil-icono-cargando"></i>
+
+            <p>
               Cargando información de tu cuenta...
             </p>
           </div>
@@ -78,6 +79,7 @@ export default function Perfil() {
                     <i className="bi bi-envelope me-2 text-success"></i>
                     {usuario.email || 'Sin correo registrado'}
                   </p>
+
                 </div>
               )}
 
@@ -132,6 +134,7 @@ export default function Perfil() {
             </div>
           </div>
         )}
+
       </section>
     </main>
   );

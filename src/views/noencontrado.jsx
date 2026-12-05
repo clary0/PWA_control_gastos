@@ -1,4 +1,3 @@
-
 export default function NoEncontrado({ volverInicio }) {
   return (
     <section
