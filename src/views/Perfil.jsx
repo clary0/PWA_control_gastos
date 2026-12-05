@@ -7,8 +7,7 @@ export default function Perfil() {
 
   return (
     <main className="shell-main">
-      <section className="vista-actual perfil-vista">
-
+      <section className="vista-actual">
         <p className="etiqueta">MI CUENTA</p>
         <h2>Mi perfil</h2>
 
@@ -21,114 +20,113 @@ export default function Perfil() {
             </p>
           </div>
         ) : (
-          <div className="perfil-contenedor">
+          <div className="area-contenido p-0 overflow-hidden">
 
-            {/* Encabezado verde */}
-            <div className="perfil-portada"></div>
 
-            <div className="perfil-contenido">
+            <div style={{
+                  background: '#1e4938',
+                  height: '145px'
+                  }}
+            ></div>
 
-              {/* Fotografía o icono de perfil */}
-              <div className="perfil-avatar-contenedor">
+            <div className="px-4 pb-4 text-center">
 
+              <div style={{ marginTop: '-45px' }}>
                 {usuario.isAnonymous ? (
-                  <div className="perfil-avatar perfil-avatar-icono">
-                    <i className="bi bi-person-fill"></i>
+                  <div
+                    className="rounded-circle bg-white d-flex align-items-center justify-content-center mx-auto border border-3"
+                    style={{ width: 90, height: 90 }}
+                  >
+                    <i className="bi bi-person-fill fs-1 text-success"></i>
                   </div>
                 ) : usuario.photoURL ? (
                   <img
                     src={usuario.photoURL}
                     alt="Foto de perfil"
-                    className="perfil-avatar perfil-avatar-imagen"
+                    className="rounded-circle border border-3 border-white"
+                    width="90"
+                    height="90"
+                    style={{ objectFit: 'cover' }}
                   />
                 ) : (
-                  <div className="perfil-avatar perfil-avatar-icono">
-                    <i className="bi bi-person-fill"></i>
+                  <div
+                    className="rounded-circle bg-white d-flex align-items-center justify-content-center mx-auto border border-3"
+                    style={{ width: 90, height: 90 }}
+                  >
+                    <i className="bi bi-person-fill fs-1 text-success"></i>
                   </div>
                 )}
-
               </div>
 
-              {/* Nombre y tipo de cuenta */}
-              <h3 className="perfil-nombre">
+              <h4 className="fw-semibold mt-3 mb-1">
                 {usuario.isAnonymous
                   ? 'Usuario invitado'
                   : usuario.displayName || 'Mi cuenta'}
-              </h3>
+              </h4>
 
-              <span className="perfil-estado">
+              <span className="badge rounded-pill text-bg-success mb-3">
                 {usuario.isAnonymous
                   ? 'Cuenta de invitado'
                   : 'Cuenta vinculada'}
               </span>
 
-              {/* Correo electrónico */}
               {!usuario.isAnonymous && (
-                <div className="perfil-correo">
-
-                  <p className="perfil-etiqueta-dato">
+                <div className="bg-light rounded-3 p-3 text-start mb-3">
+                  <p className="small text-secondary mb-1">
                     CORREO ELECTRÓNICO
                   </p>
-
-                  <p className="perfil-dato">
-                    <i className="bi bi-envelope"></i>
+                  <p className="mb-0 fw-medium text-break">
+                    <i className="bi bi-envelope me-2 text-success"></i>
                     {usuario.email || 'Sin correo registrado'}
                   </p>
 
                 </div>
               )}
 
-              {/* Opciones de cuenta */}
               {usuario.isAnonymous ? (
                 <>
-
-                  <p className="perfil-descripcion">
+                  <p className="text-secondary small mb-4">
                     Vincula tu cuenta con Google para identificarte
                     al utilizar la aplicación.
                   </p>
 
                   <button
                     type="button"
-                    className="perfil-boton-google"
+                    className="btn btn-success w-100 py-2"
                     onClick={entrarConGoogle}
                     disabled={!enLinea}
                   >
-                    <i className="bi bi-google"></i>
+                    <i className="bi bi-google me-2"></i>
                     Continuar con Google
                   </button>
-
                 </>
               ) : (
                 <>
-
-                  <div className="perfil-metodo">
-
-                    <span>Método de acceso</span>
-
-                    <strong>
-                      <i className="bi bi-google"></i>
+                  <div className="d-flex align-items-center justify-content-between py-3 border-top border-bottom mb-3">
+                    <span className="text-secondary small">
+                      Método de acceso
+                    </span>
+                    <span className="fw-medium small">
+                      <i className="bi bi-google text-success me-2"></i>
                       Google
-                    </strong>
-
+                    </span>
                   </div>
 
                   <button
                     type="button"
-                    className="perfil-boton-salir"
+                    className="btn btn-outline-danger w-100 py-2"
                     onClick={salir}
                     disabled={!enLinea}
                   >
-                    <i className="bi bi-box-arrow-right"></i>
+                    <i className="bi bi-box-arrow-right me-2"></i>
                     Cerrar sesión
                   </button>
-
                 </>
               )}
 
-              {/* Aviso cuando no hay conexión */}
               {!enLinea && (
-                <p className="perfil-aviso-offline">
-                  <i className="bi bi-wifi-off"></i>
+                <p className="text-secondary small mt-3 mb-0">
+                  <i className="bi bi-wifi-off me-1"></i>
                   Algunas acciones requieren conexión a Internet.
                 </p>
               )}

@@ -100,8 +100,8 @@ export default function Movimientos() {
   };
 
   return (
-    <main className="shell-main">
-      <section className="vista-actual">
+    <main className="shell-main shell-main--movimientos">
+      <section className="vista-actual vista-actual--movimientos">
         <p className="etiqueta">HISTORIAL FINANCIERO</p>
 
         <h2>Mis movimientos</h2>
@@ -117,7 +117,7 @@ export default function Movimientos() {
         ) : (
           <div className="area-contenido">
             <div className="table-responsive">
-              <table className="table align-middle">
+              <table className="table align-middle tabla-movimientos">
                 <thead>
                   <tr>
                     <th>Tipo</th>
@@ -156,7 +156,9 @@ export default function Movimientos() {
                             imagenUrl={movimiento.imagenUrl}
                           />
                         ) : (
-                          <span className="text-secondary">No aplica</span>
+                          <span className="text-secondary">
+                            No aplica
+                          </span>
                         )}
                       </td>
 
@@ -189,7 +191,9 @@ export default function Movimientos() {
                         <button
                           type="button"
                           className="btn btn-outline-danger btn-sm"
-                          onClick={() => manejarEliminacion(movimiento.id)}
+                          onClick={() =>
+                            manejarEliminacion(movimiento.id)
+                          }
                           aria-label={`Eliminar ${movimiento.concepto}`}
                         >
                           <i className="bi bi-trash"></i>
