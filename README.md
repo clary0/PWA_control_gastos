@@ -8,6 +8,7 @@ La aplicación está desarrollada con React y Vite, e integra Firebase para la a
 
 - **Registro de movimientos:** permite registrar ingresos y gastos indicando concepto, cantidad y fecha.
 - **Resumen financiero:** muestra el total de ingresos, gastos y dinero disponible.
+- **Presupuesto mensual:** permite definir un límite de gastos y consultar su avance, guardado en Firestore por cuenta.
 - **Historial de movimientos:** permite consultar los registros realizados.
 - **Autenticación:** inicio de sesión mediante Google y autenticación anónima con Firebase.
 - **Funcionamiento offline:** permite consultar y trabajar con información disponible sin conexión, mediante almacenamiento local.
@@ -87,6 +88,10 @@ La aplicación se encuentra publicada mediante **Firebase Hosting**.
 Puedes acceder a ella desde el siguiente enlace:
 
 🔗 https://pwacontroldegastos.web.app
+
+Las reglas de Firestore se mantienen en `firestore.rules`. El flujo de GitHub
+despliega Hosting; cuando cambien las reglas, también deben publicarse desde
+Firebase Console en **Firestore Database → Rules**.
 
 ## 📱 Progressive Web App (PWA)
 

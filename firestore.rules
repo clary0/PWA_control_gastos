@@ -1,0 +1,40 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /movimientos/{movimientoId} {
+      allow read: if request.auth != null
+                  && resource.data.uid == request.auth.uid;
+
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid;
+
+      allow delete: if request.auth != null
+                    && resource.data.uid == request.auth.uid;
+
+      allow update: if request.auth != null
+                    && resource.data.uid == request.auth.uid
+                    && request.resource.data.uid == request.auth.uid;
+    }
+
+    match /presupuestos/{uid} {
+      allow read, delete: if request.auth != null
+                          && request.auth.uid == uid;
+
+      allow create, update: if request.auth != null
+                            && request.auth.uid == uid
+                            && request.resource.data.keys().hasAll([
+                              'presupuestoMensual',
+                              'actualizadoEn'
+                            ])
+                            && request.resource.data.keys().hasOnly([
+                              'presupuestoMensual',
+                              'actualizadoEn'
+                            ])
+                            && request.resource.data.presupuestoMensual is number
+                            && request.resource.data.presupuestoMensual > 0
+                            && request.resource.data.actualizadoEn == request.time;
+    }
+  }
+}
