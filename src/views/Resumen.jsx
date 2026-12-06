@@ -1,4 +1,3 @@
-
 import useMovimientos from '../hooks/useMovimientos';
 
 export default function Resumen() {
@@ -26,19 +25,18 @@ export default function Resumen() {
   return (
     <>
       <section className="vista-actual">
-        <p className="etiqueta">TU DINERO, BAJO CONTROL</p>
-        <h2>Resumen</h2>
+        <h1>Resumen</h1>
         <p>Consulta el estado de tus finanzas personales.</p>
 
         <div className="tarjetas-resumen">
-          <article className="tarjeta-financiera">
-            <i className="bi bi-trending-up icono-ingreso"></i>
+          <article className="tarjeta-financiera ingreso">
+            <i className="bi bi-graph-up-arrow icono-ingreso"></i>
             <h3>Ingresos</h3>
             <p>{formatoDinero(ingresos)}</p>
           </article>
 
-          <article className="tarjeta-financiera">
-            <i className="bi bi-trending-down icono-gasto"></i>
+          <article className="tarjeta-financiera gasto">
+            <i className="bi bi-graph-down-arrow icono-gasto"></i>
             <h3>Gastos</h3>
             <p>{formatoDinero(gastos)}</p>
           </article>
@@ -58,7 +56,10 @@ export default function Resumen() {
           </h3>
 
           {recientes.length === 0 ? (
-            <p>Todavía no tienes movimientos registrados.</p>
+            <div className="estado-vacio">
+              <i className="bi bi-journal-plus" aria-hidden="true"></i>
+              <p>Todavía no tienes movimientos registrados.</p>
+            </div>
           ) : (
             <div className="table-responsive">
               <table className="table align-middle">
@@ -77,8 +78,8 @@ export default function Resumen() {
                       <td>
                         <span className={
                           movimiento.tipo === 'ingreso'
-                            ? 'badge bg-success'
-                            : 'badge bg-danger'
+                            ? 'badge tipo-movimiento tipo-movimiento--ingreso'
+                            : 'badge tipo-movimiento tipo-movimiento--gasto'
                         }>
                           {movimiento.tipo === 'ingreso' ? 'Ingreso' : 'Gasto'}
                         </span>

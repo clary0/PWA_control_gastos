@@ -1,4 +1,3 @@
-
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -68,9 +67,16 @@ export default defineConfig({
 
       // Configuración para trabajar sin conexión
       workbox: {
+        clientsClaim: true,
+        ignoreURLParametersMatching: [
+          /^utm_/,
+          /^fbclid$/,
+          /^e[0-9a-f]{31}$/,
+        ],
+
         // 1. Guardar los archivos generados por el build
         globPatterns: [
-          '**/*.{js,css,html,svg,png,ico,webmanifest}',
+          '**/*.{js,css,html,svg,png,ico,webmanifest,woff,woff2,ttf,otf}',
         ],
 
         // 2. Permitir navegar por las rutas sin internet
