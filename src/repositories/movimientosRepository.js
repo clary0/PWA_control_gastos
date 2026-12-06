@@ -15,7 +15,7 @@ import { db } from '../config/firebase.js';
 const movimientos = collection(db, 'movimientos');
 
 // Escuchar los movimientos del usuario autenticado.
-export function escucharMovimientos(uid, alCambiar) {
+export function escucharMovimientos(uid, alCambiar, alError) {
   const consulta = query(
     movimientos,
     where('uid', '==', uid)
@@ -31,13 +31,17 @@ export function escucharMovimientos(uid, alCambiar) {
         pendiente: documento.metadata.hasPendingWrites,
       }));
 
-      alCambiar(lista);
+      alCambiar(lista, {
+        hayCambiosPendientes: resultado.metadata.hasPendingWrites,
+        desdeCache: resultado.metadata.fromCache,
+      });
     },
     (error) => {
       console.error(
         'No se pudieron consultar los movimientos:',
         error.code
       );
+      alError(error);
     }
   );
 }

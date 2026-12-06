@@ -15,6 +15,10 @@ export default function useMovimientos() {
   const [estadoMovimientos, setEstadoMovimientos] = useState({
     uid: null,
     datos: [],
+    cargado: false,
+    sincronizacionPendiente: false,
+    desdeCache: true,
+    error: false,
   });
 
   // Evitar mostrar movimientos de otro usuario.
@@ -22,6 +26,18 @@ export default function useMovimientos() {
     estadoMovimientos.uid === usuario?.uid
       ? estadoMovimientos.datos
       : [];
+  const movimientosCargados =
+    estadoMovimientos.uid === usuario?.uid && estadoMovimientos.cargado;
+  const sincronizacionPendiente =
+    estadoMovimientos.uid === usuario?.uid &&
+    estadoMovimientos.sincronizacionPendiente;
+  const movimientosDesdeCache =
+    estadoMovimientos.uid !== usuario?.uid || estadoMovimientos.desdeCache;
+  const errorSincronizacion =
+    estadoMovimientos.uid === usuario?.uid && estadoMovimientos.error;
+  const movimientosPendientes = movimientos.filter(
+    (movimiento) => movimiento.pendiente
+  ).length;
 
   // Escuchar los movimientos del usuario en Firestore.
   useEffect(() => {
@@ -31,11 +47,25 @@ export default function useMovimientos() {
 
     const dejarDeEscuchar = escucharMovimientos(
       uid,
-      (datos) => {
+      (datos, sincronizacion) => {
         setEstadoMovimientos({
           uid,
           datos,
+          cargado: true,
+          sincronizacionPendiente: sincronizacion.hayCambiosPendientes,
+          desdeCache: sincronizacion.desdeCache,
+          error: false,
         });
+      },
+      () => {
+        setEstadoMovimientos((actual) => ({
+          uid,
+          datos: actual.uid === uid ? actual.datos : [],
+          cargado: true,
+          sincronizacionPendiente: false,
+          desdeCache: true,
+          error: true,
+        }));
       }
     );
 
@@ -72,6 +102,11 @@ export default function useMovimientos() {
 
   return {
     movimientos,
+    movimientosCargados,
+    movimientosPendientes,
+    sincronizacionPendiente,
+    movimientosDesdeCache,
+    errorSincronizacion,
     ingresos,
     gastos,
     disponible,
