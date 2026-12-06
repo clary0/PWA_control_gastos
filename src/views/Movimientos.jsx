@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import useMovimientos from '../hooks/useMovimientos';
 import {
@@ -102,15 +101,13 @@ export default function Movimientos() {
   return (
     <>
       <section className="vista-actual vista-actual--movimientos">
-        <p className="etiqueta">HISTORIAL FINANCIERO</p>
-
-        <h2>Mis movimientos</h2>
+        <h1>Mis movimientos</h1>
 
         <p>Consulta los ingresos y gastos que has registrado.</p>
 
         {movimientosOrdenados.length === 0 ? (
-          <div className="area-contenido movimientos-recientes">
-            <i className="bi bi-clipboard-x fs-1"></i>
+          <div className="area-contenido movimientos-recientes estado-vacio">
+            <i className="bi bi-clipboard-x" aria-hidden="true"></i>
             <h3>No tienes movimientos registrados</h3>
             <p>Cuando registres un ingreso o gasto aparecerá aquí.</p>
           </div>
@@ -137,8 +134,8 @@ export default function Movimientos() {
                         <span
                           className={
                             movimiento.tipo === 'ingreso'
-                              ? 'badge bg-success'
-                              : 'badge bg-danger'
+                              ? 'badge tipo-movimiento tipo-movimiento--ingreso'
+                              : 'badge tipo-movimiento tipo-movimiento--gasto'
                           }
                         >
                           {movimiento.tipo === 'ingreso'
