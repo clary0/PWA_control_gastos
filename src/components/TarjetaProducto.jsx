@@ -1,3 +1,4 @@
+// Presenta la información resumida de un producto.
 export default function TarjetaProducto({ producto }) {
   return (
     <article className="card h-100">

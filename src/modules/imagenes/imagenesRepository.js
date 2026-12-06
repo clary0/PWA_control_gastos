@@ -1,3 +1,4 @@
+// Gestiona la cola offline y la sincronización de fotografías con Cloudinary.
 import { doc, updateDoc } from 'firebase/firestore';
 import { CLOUD_NAME, UPLOAD_PRESET, imagenesActivas } from '../../config/cloudinary.js';
 import { db } from '../../config/firebase.js';

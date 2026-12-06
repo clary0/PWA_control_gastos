@@ -1,3 +1,4 @@
+// Configura la base IndexedDB utilizada por el almacenamiento offline.
 import { openDB } from 'idb'
 
 // Base de datos local de Control de Gastos.

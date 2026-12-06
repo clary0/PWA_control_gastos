@@ -1,3 +1,4 @@
+// Marcador de carga mientras React descarga una vista diferida.
 export default function ViewSkeleton() {
   return (
     <div className="text-center py-5" role="status">

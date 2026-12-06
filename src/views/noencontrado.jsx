@@ -1,3 +1,4 @@
+// Página mostrada cuando la ruta no corresponde a ninguna vista.
 export default function NoEncontrado({ volverInicio }) {
   return (
     <section

@@ -1,4 +1,4 @@
-// Error personalizado para identificar problemas HTTP
+// Centraliza las peticiones HTTP y convierte fallos en errores descriptivos.
 export class ErrorHttp extends Error {
   constructor(mensaje, status = 0) {
     super(mensaje);

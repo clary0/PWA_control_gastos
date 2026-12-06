@@ -1,3 +1,4 @@
+// Controles de inicio y cierre de sesión mostrados en el encabezado.
 import { useEnLinea } from '../hooks/useEnLinea.js'
 import { useSesion } from '../sesion/useSesion.js'
 

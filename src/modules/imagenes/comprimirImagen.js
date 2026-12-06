@@ -1,3 +1,4 @@
+// Comprime una imagen antes de enviarla a almacenamiento remoto.
 // Reduce la fotografía a un máximo de 1024 píxeles
 // y la convierte a formato JPEG para ocupar menos espacio.
 

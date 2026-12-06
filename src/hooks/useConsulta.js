@@ -1,3 +1,4 @@
+// Hook reutilizable para consultas con carga, error, cancelación y reintento.
 import { useEffect, useState } from 'react';
 
 // Hook genérico para controlar las consultas

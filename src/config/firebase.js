@@ -1,3 +1,4 @@
+// Inicializa Firebase Authentication y Firestore con caché persistente.
 import { initializeApp } from 'firebase/app'
 import { getAuth } from 'firebase/auth'
 import {

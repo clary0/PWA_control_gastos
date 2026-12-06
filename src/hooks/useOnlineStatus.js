@@ -1,3 +1,4 @@
+// Mantiene sincronizado el estado de conexión con el navegador.
 import { useState, useEffect } from 'react'
 
 function useOnlineStatus() {

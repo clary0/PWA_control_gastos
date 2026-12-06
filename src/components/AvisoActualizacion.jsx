@@ -1,3 +1,4 @@
+// Comprueba actualizaciones del Service Worker y permite instalarlas.
 import { useEffect } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 

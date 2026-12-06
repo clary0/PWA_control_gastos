@@ -1,3 +1,4 @@
+// Presenta la cuenta, sincronización y presupuesto mensual.
 import { useEffect, useState } from 'react';
 import { useSesion } from '../sesion/useSesion.js';
 import { useEnLinea } from '../hooks/useEnLinea.js';

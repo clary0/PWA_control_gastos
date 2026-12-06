@@ -1,3 +1,4 @@
+// Navegación principal adaptable ubicada en la parte inferior.
 import { NavLink } from 'react-router'
 
 const enlaces = [

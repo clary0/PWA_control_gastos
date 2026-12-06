@@ -1,3 +1,4 @@
+// Proporciona consultas React para listas y detalles de productos.
 import { useCallback } from 'react';
 import { useConsulta } from './useConsulta';
 import {

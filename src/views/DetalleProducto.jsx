@@ -1,3 +1,4 @@
+// Consulta y muestra la información detallada de un producto.
 import { useParams, Link } from 'react-router';
 import { useProducto } from '../hooks/useProductos';
 import {

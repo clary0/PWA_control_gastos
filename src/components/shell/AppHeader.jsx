@@ -1,3 +1,4 @@
+// Encabezado fijo con marca, instalación, red y sesión.
 import { Link } from 'react-router'
 import InstallButton from './InstallButton.jsx'
 import NetworkBadge from './NetworkBadge.jsx'

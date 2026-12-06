@@ -1,3 +1,4 @@
+// Expone el estado de conexión mediante una suscripción externa.
 import { useSyncExternalStore } from 'react'
 
 function suscribir(avisar) {

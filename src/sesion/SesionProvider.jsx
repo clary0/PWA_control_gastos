@@ -1,3 +1,4 @@
+// Administra el inicio de sesión con Google y el acceso como invitado.
 import { useEffect, useState } from 'react'
 import {
   GoogleAuthProvider,

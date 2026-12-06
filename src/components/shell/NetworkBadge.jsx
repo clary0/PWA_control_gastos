@@ -1,3 +1,4 @@
+// Indica visualmente si el navegador está conectado o offline.
 export default function NetworkBadge({ enLinea }) {
   const color = enLinea ? 'online' : 'offline'
   const texto = enLinea ? 'En línea' : 'Sin conexión'

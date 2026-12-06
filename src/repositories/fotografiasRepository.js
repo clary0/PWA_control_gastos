@@ -1,3 +1,4 @@
+// Guarda, obtiene y elimina fotografías locales asociadas a movimientos.
 import { dbLocal } from '../db/local.js';
 
 // Guardar una fotografía relacionada con un movimiento.

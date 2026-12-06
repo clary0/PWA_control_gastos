@@ -1,3 +1,4 @@
+// Botón PWA y guía de instalación específica para iOS.
 import { useState } from 'react';
 import { useInstalacion } from '../../hooks/useInstalacion.js';
 

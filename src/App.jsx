@@ -1,3 +1,4 @@
+// Define las rutas principales y carga las vistas bajo demanda.
 import { lazy } from 'react'
 import { Routes, Route, useNavigate } from 'react-router'
 

@@ -1,3 +1,4 @@
+// Acceso a movimientos almacenados en Firestore.
 import {
   collection,
   deleteDoc,
