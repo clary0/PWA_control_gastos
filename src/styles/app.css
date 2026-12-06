@@ -9,7 +9,7 @@
   --bs-link-color: #1e4938;
   --bs-link-color-rgb: 30, 73, 56;
 
-  --fondo: #f4f7f5;
+  --fondo: #cfe0d3;
   --fondo-panel: #e2eee6;
   --fondo-ingreso: #d8efdf;
   --fondo-gasto: #ffe4e0;
@@ -38,7 +38,7 @@ body {
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background:
-    radial-gradient(ellipse at top, #eaf2ed 0, transparent 48%),
+    radial-gradient(ellipse at top, #bad5c3 0, transparent 48%),
     var(--fondo);
   color: #26352d;
   line-height: 1.5;
@@ -167,8 +167,7 @@ body {
   margin: 0 auto;
   padding: clamp(20px, 3vw, 32px);
   background: white;
-  border: 1px solid #dfe9e2;
-  border-top: 3px solid var(--verde-acento);
+  border: 3px solid var(--verde-acento);
   border-radius: 18px;
   box-shadow: 0 14px 36px #1e493812;
 }
@@ -721,7 +720,6 @@ button {
   min-height: 100%;
   padding: 12px;
   background: transparent;
-  border: none;
   border-radius: 0;
   box-shadow: none;
 }
