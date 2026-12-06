@@ -1,114 +1,189 @@
-💚 Control de Gastos Personales
+# Control de Gastos Personales
 
-Gastos es una Progressive Web App (PWA) diseñada para ayudar a las personas a administrar sus finanzas personales de manera sencilla e intuitiva. Permite registrar ingresos y gastos, consultar movimientos y visualizar un resumen del estado financiero.
+**Gastos** es una Progressive Web App (PWA) para registrar ingresos y gastos, consultar movimientos y administrar las finanzas personales desde una interfaz moderna y adaptable.
 
-La aplicación está desarrollada con React y Vite, e integra Firebase para la autenticación y el almacenamiento de información. Además, incorpora funcionalidades PWA que permiten acceder a la aplicación incluso cuando no hay conexión a Internet.
+La aplicación permite conservar datos localmente, sincronizarlos con Firebase y utilizarse sin conexión en dispositivos compatibles.
 
-## ✨ Características principales
+**Aplicación publicada:** https://pwacontroldegastos.web.app
 
-- **Registro de movimientos:** permite registrar ingresos y gastos indicando concepto, cantidad y fecha.
-- **Resumen financiero:** muestra el total de ingresos, gastos y dinero disponible.
-- **Presupuesto mensual:** permite definir un límite de gastos y consultar su avance, guardado en Firestore por cuenta.
-- **Historial de movimientos:** permite consultar los registros realizados.
-- **Autenticación:** inicio de sesión mediante Google y autenticación anónima con Firebase.
-- **Funcionamiento offline:** permite consultar y trabajar con información disponible sin conexión, mediante almacenamiento local.
-- **Sincronización:** utiliza Firebase Firestore para mantener actualizada la información.
-- **Instalación como aplicación:** permite instalarse en dispositivos compatibles sin necesidad de pasar por una tienda de aplicaciones.
-- **Actualizaciones:** notifica al usuario cuando existe una nueva versión disponible.
-- **Captura de fotografías:** permite asociar fotografías a determinados movimientos.
-- **Diseño adaptable:** interfaz responsive para dispositivos móviles y computadoras.
+---
 
-## 📋 Requisitos previos
+## Funcionalidades
 
-Para ejecutar el proyecto localmente necesitas:
+- Registro de ingresos y gastos.
+- Consulta del historial de movimientos.
+- Resumen de ingresos, gastos y saldo disponible.
+- Definición y seguimiento de presupuesto mensual.
+- Inicio de sesión con Google y modo anónimo.
+- Captura y asociación de fotografías.
+- Sincronización de datos con Firebase Firestore.
+- Funcionamiento offline mediante caché persistente e IndexedDB.
+- Instalación como aplicación en dispositivos compatibles.
+- Avisos automáticos cuando hay una nueva versión disponible.
+- Diseño adaptable para móvil y escritorio.
 
-- Node.js
+---
+
+## Tecnologías utilizadas
+
+- React 19
+- Vite 8
+- React Router
+- Firebase Authentication
+- Firebase Firestore
+- IndexedDB e `idb`
+- Cloudinary
+- Bootstrap 5
+- vite-plugin-pwa y Workbox
+- ESLint
+
+---
+
+## Requisitos
+
+- Node.js 20 o superior
 - npm
 - Git
-- Un navegador web actualizado.
+- Cuenta de Firebase, si se desea utilizar una configuración propia
 
-## 🚀 Instalación y ejecución
+---
 
-**1. Clonar el repositorio**
+## Instalación
+
+1. Clona el repositorio:
 
 ```bash
 git clone https://github.com/clary0/PWA_control_gastos.git
-```
-
-**2. Entrar al directorio del proyecto**
-
-```bash
 cd PWA_control_gastos
 ```
 
-**3. Instalar las dependencias**
+2. Instala las dependencias:
 
 ```bash
 npm install
 ```
 
-**4. Configurar las variables de entorno**
-
-Crear un archivo `.env` en la raíz del proyecto y configurar la dirección de la API:
+3. Crea un archivo `.env` en la raíz del proyecto:
 
 ```env
 VITE_API_URL=https://dummyjson.com
 ```
 
-También es necesario configurar las credenciales de Firebase de acuerdo con la configuración del proyecto.
-
-**5. Ejecutar la aplicación**
+4. Inicia el servidor de desarrollo:
 
 ```bash
 npm run dev
 ```
 
-Vite iniciará el servidor de desarrollo y mostrará la dirección local para acceder a la aplicación.
+Abre en el navegador la dirección que muestre Vite, normalmente `http://localhost:5173`.
 
-## 📦 Compilación del proyecto
+---
 
-Para generar la versión de producción:
+## Configuración de Firebase
+
+La configuración de Firebase se encuentra en `src/config/firebase.js`.
+
+Para conectar el proyecto con otra cuenta de Firebase:
+
+1. Crea una aplicación web desde Firebase Console.
+2. Copia las credenciales de configuración.
+3. Sustituye los valores actuales en `firebaseConfig`.
+4. Activa Google como proveedor de autenticación.
+5. Crea una base de datos Firestore.
+6. Publica las reglas contenidas en `firestore.rules`.
+
+---
+
+## Configuración de Cloudinary
+
+La carga de imágenes utiliza Cloudinary y se configura en `src/config/cloudinary.js`.
+
+Define el nombre de tu cuenta (`CLOUD_NAME`) y un upload preset (`UPLOAD_PRESET`) habilitado para cargas sin firma.
+
+---
+
+## Comandos disponibles
+
+| Comando | Descripción |
+|---|---|
+| `npm run dev` | Inicia el servidor de desarrollo |
+| `npm run build` | Genera la compilación de producción en `dist` |
+| `npm run preview` | Previsualiza la compilación local |
+| `npm run lint` | Ejecuta el análisis de ESLint |
+
+---
+
+## Compilación y despliegue
+
+Genera la versión de producción:
 
 ```bash
 npm run build
 ```
 
-Los archivos optimizados se generan dentro de la carpeta `dist`.
-
-Para comprobar el resultado de la compilación localmente:
+Para desplegar en Firebase Hosting:
 
 ```bash
-npm run preview
+firebase deploy --only hosting
 ```
 
-## 🌐 Despliegue
+Las reglas de Firestore se encuentran en `firestore.rules` y pueden desplegarse con:
 
-La aplicación se encuentra publicada mediante **Firebase Hosting**.
+```bash
+firebase deploy --only firestore:rules
+```
 
-Puedes acceder a ella desde el siguiente enlace:
+---
 
-🔗 https://pwacontroldegastos.web.app
+## Estructura del proyecto
 
-Las reglas de Firestore se mantienen en `firestore.rules`. El flujo de GitHub
-despliega Hosting; cuando cambien las reglas, también deben publicarse desde
-Firebase Console en **Firestore Database → Rules**.
+```text
+src/
+├── components/   Componentes reutilizables
+├── config/       Configuración de API, Firebase y Cloudinary
+├── db/           Acceso a almacenamiento local
+├── hooks/        Hooks personalizados
+├── layouts/      Distribuciones generales
+├── repositories/ Acceso y persistencia de datos
+├── services/     Servicios HTTP
+├── sesion/       Gestión de autenticación y sesión
+├── views/        Pantallas principales
+└── styles/       Estilos de la aplicación
+```
 
-## 📱 Progressive Web App (PWA)
+---
 
-Gastos incorpora características de una Progressive Web App:
+## Progressive Web App
 
-- Manifest para definir la información y apariencia de la aplicación.
-- Service Worker para gestionar recursos y funcionamiento offline.
-- Instalación desde navegadores compatibles.
-- Almacenamiento local mediante IndexedDB.
-- Notificaciones de actualización de versiones.
+El proyecto incluye:
 
-## 👩‍💻 Autora
+- Manifest configurado en `vite.config.js`.
+- Service Worker generado por `vite-plugin-pwa`.
+- Estrategia de navegación para funcionar como SPA sin conexión.
+- Caché de recursos estáticos e imágenes externas.
+- Iconos y soporte de instalación desde navegadores compatibles.
+- Actualización controlada mediante notificación al usuario.
 
-Proyecto desarrollado como parte de la formación académica de **Desarrollo de Software Multiplataforma** en la Universidad Tecnológica de la Selva.
+---
 
-**GitHub:** [clary0](https://github.com/clary0)
+## Desarrollo
 
+Antes de entregar cambios, se recomienda ejecutar:
 
+```bash
+npm run lint
+npm run build
+```
 
-💚 **Gastos – Organiza tus finanzas, controla tus movimientos y administra mejor tu dinero.**
+---
+
+## Autor
+
+Desarrollado por **Clara**.
+
+- GitHub: https://github.com/clary0
+- Proyecto académico de Desarrollo de Software Multiplataforma
+
+---
+
+**Gastos — Organiza tus finanzas y controla tus movimientos.**
