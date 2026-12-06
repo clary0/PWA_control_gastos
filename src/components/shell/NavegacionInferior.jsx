@@ -1,29 +1,23 @@
 import { NavLink } from 'react-router'
 
 const enlaces = [
-  { to: '/', texto: 'Resumen', icono: '📊' },
-  { to: '/registrar', texto: 'Registrar', icono: '➕' },
-  { to: '/movimientos', texto: 'Movimientos', icono: '📋' },
-  { to: '/perfil', texto: 'Perfil', iconoClassName: 'bi bi-person-circle' },
+  { to: '/', texto: 'Resumen', icono: 'bi bi-speedometer2' },
+  { to: '/registrar', texto: 'Registrar', icono: 'bi bi-plus-circle' },
+  { to: '/movimientos', texto: 'Movimientos', icono: 'bi bi-receipt' },
+  { to: '/perfil', texto: 'Perfil', icono: 'bi bi-person-circle' },
 ]
 
 export default function NavegacionInferior() {
   return (
     <nav className="shell-nav" aria-label="Navegación principal">
-      {enlaces.map(({ to, texto, icono, iconoClassName }) => (
+      {enlaces.map(({ to, texto, icono }) => (
         <NavLink
           key={to}
           to={to}
           end={to === '/'}
           className={({ isActive }) => (isActive ? 'activo' : '')}
         >
-          <span aria-hidden="true">
-            {iconoClassName ? (
-              <i className={iconoClassName}></i>
-            ) : (
-              icono
-            )}
-          </span>
+          <i className={icono} aria-hidden="true"></i>
           {texto}
         </NavLink>
       ))}
