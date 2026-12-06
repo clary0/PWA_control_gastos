@@ -1311,6 +1311,31 @@ button {
    ======================================== */
 
 @media (max-width: 480px) {
+  .app-header .container {
+    flex-wrap: wrap !important;
+  }
+
+  .app-brand {
+    flex: 1 1 100%;
+  }
+
+  .app-header-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px !important;
+  }
+
+  .app-session-actions {
+    min-width: 0;
+  }
+
+  .app-session-name {
+    max-width: clamp(76px, 30vw, 120px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .shell-main {
     padding: 8px 12px;
   }

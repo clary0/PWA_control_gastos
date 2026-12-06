@@ -21,8 +21,8 @@ export default function BarraSesion() {
   }
 
   return (
-    <div className="d-flex align-items-center gap-2">
-      <span className="navbar-text">{usuario.displayName}</span>
+    <div className="app-session-actions d-flex align-items-center gap-2">
+      <span className="app-session-name navbar-text">{usuario.displayName}</span>
       <button
         className="btn btn-outline-light btn-sm"
         disabled={!enLinea}
