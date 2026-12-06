@@ -1,3 +1,4 @@
+// Convierte, consulta y almacena en caché los productos de la API.
 import { API } from '../config/api';
 import { getJSON, ErrorHttp } from '../services/http';
 import { dbLocal } from '../db/local';

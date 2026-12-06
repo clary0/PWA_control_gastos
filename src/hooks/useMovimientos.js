@@ -1,3 +1,4 @@
+// Coordina movimientos de Firestore y calcula los totales financieros.
 import { useCallback, useEffect, useState } from 'react';
 import {
   escucharMovimientos,

@@ -1,3 +1,4 @@
+// Contiene errores de una vista sin afectar toda la aplicación.
 import { Component } from 'react'
 
 // Si una vista falla al cargarse,

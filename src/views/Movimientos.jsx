@@ -1,3 +1,4 @@
+// Tabla del historial de movimientos con fotografías y eliminación.
 import { useEffect, useState } from 'react';
 import useMovimientos from '../hooks/useMovimientos';
 import {

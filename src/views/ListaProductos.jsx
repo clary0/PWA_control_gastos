@@ -1,3 +1,4 @@
+// Lista los productos recuperados de la API o de IndexedDB.
 import { useListaProductos } from '../hooks/useProductos';
 import TarjetaProducto from '../components/TarjetaProducto';
 import {

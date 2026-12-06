@@ -1,3 +1,4 @@
+// Distribución general: encabezado, navegación, contenido y estado de conexión.
 import { Suspense } from 'react'
 import { Outlet, useLocation } from 'react-router'
 

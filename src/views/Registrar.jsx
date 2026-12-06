@@ -1,3 +1,4 @@
+// Formulario para registrar ingresos y gastos con fotografía opcional.
 import { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router';
 import useMovimientos from '../hooks/useMovimientos';

@@ -1,3 +1,4 @@
+// Componentes reutilizables para carga, error y resultados vacíos.
 // Muestra un indicador mientras se cargan los datos
 export function Cargando() {
   return (

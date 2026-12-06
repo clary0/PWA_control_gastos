@@ -1,3 +1,4 @@
+// Detecta la instalación disponible y controla el proceso de instalación PWA.
 import { useSyncExternalStore } from 'react';
 
 // Evento que permite instalar la PWA.

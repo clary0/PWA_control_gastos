@@ -1,3 +1,4 @@
+// Muestra ingresos, gastos, disponible y movimientos recientes.
 import useMovimientos from '../hooks/useMovimientos';
 
 export default function Resumen() {

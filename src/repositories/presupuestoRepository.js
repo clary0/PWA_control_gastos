@@ -1,3 +1,4 @@
+// Guarda y escucha el presupuesto mensual en Firestore.
 import {
   deleteDoc,
   doc,

@@ -177,13 +177,8 @@ npm run build
 
 ---
 
-## Autor
-
-Desarrollado por **Clara**.
-
 - GitHub: https://github.com/clary0
 - Proyecto académico de Desarrollo de Software Multiplataforma
 
 ---
 
-**Gastos — Organiza tus finanzas y controla tus movimientos.**

@@ -1,4 +1,4 @@
-// Datos de configuración de Cloudinary.
+// Credenciales públicas de Cloudinary utilizadas para subir fotografías.
 export const CLOUD_NAME = 'kotatycx';
 export const UPLOAD_PRESET = 'control_gastos';
 
