@@ -1,4 +1,3 @@
-
 import { Component } from 'react'
 
 // Si una vista falla al cargarse,

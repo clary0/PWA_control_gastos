@@ -1,4 +1,3 @@
-
 // Error personalizado para identificar problemas HTTP
 export class ErrorHttp extends Error {
   constructor(mensaje, status = 0) {

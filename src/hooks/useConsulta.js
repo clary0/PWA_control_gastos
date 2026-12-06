@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 
 // Hook genérico para controlar las consultas

@@ -1,4 +1,3 @@
-
 import { openDB } from 'idb'
 
 // Base de datos local de Control de Gastos.

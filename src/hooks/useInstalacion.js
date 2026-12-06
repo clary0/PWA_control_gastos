@@ -1,4 +1,3 @@
-
 import { useSyncExternalStore } from 'react';
 
 // Evento que permite instalar la PWA.

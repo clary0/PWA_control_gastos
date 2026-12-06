@@ -1,4 +1,3 @@
-
 import { useCallback } from 'react';
 import { useConsulta } from './useConsulta';
 import {
