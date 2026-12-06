@@ -149,17 +149,19 @@ body {
 
 .shell-main {
   flex: 1;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: none;
   margin: 0;
   padding: 16px 32px;
-  padding-bottom: calc(var(--alto-nav) + 1rem);
   box-sizing: border-box;
 }
 
 /* Contenido de las páginas */
 
 .vista-actual {
+  flex: 1;
   width: 100%;
   max-width: 1440px;
   min-width: 0;
@@ -1055,7 +1057,6 @@ button {
 @media (max-width: 768px) {
   .shell-main {
     padding: 12px 18px;
-    padding-bottom: calc(var(--alto-nav) + 1rem);
   }
 
   .vista-actual {
@@ -1078,7 +1079,6 @@ button {
 @media (max-width: 480px) {
   .shell-main {
     padding: 8px 12px;
-    padding-bottom: calc(var(--alto-nav) + 1rem);
   }
 
   .vista-actual {
