@@ -1,4 +1,3 @@
-
 // Datos de configuración de Cloudinary.
 export const CLOUD_NAME = 'kotatycx';
 export const UPLOAD_PRESET = 'control_gastos';

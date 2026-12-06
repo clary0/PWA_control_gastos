@@ -1,4 +1,3 @@
-
 export default function NetworkBadge({ enLinea }) {
   const color = enLinea ? 'online' : 'offline'
   const texto = enLinea ? 'En línea' : 'Sin conexión'

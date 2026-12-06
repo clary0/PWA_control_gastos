@@ -1,4 +1,3 @@
-
 // Muestra un indicador mientras se cargan los datos
 export function Cargando() {
   return (

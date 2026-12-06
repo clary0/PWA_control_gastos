@@ -1,4 +1,3 @@
-
 import { useListaProductos } from '../hooks/useProductos';
 import TarjetaProducto from '../components/TarjetaProducto';
 import {

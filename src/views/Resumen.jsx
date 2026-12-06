@@ -4,12 +4,14 @@ export default function Resumen() {
   const { movimientos, ingresos, gastos, disponible } = useMovimientos();
 
   // Formato de moneda mexicana
-  const formatoDinero = (cantidad) => {
-    return cantidad.toLocaleString('es-MX', {
-      style: 'currency',
-      currency: 'MXN',
-    });
-  };
+  const recientes = [...movimientos]
+  .sort((a, b) => {
+    const fechaA = a.creadoEn?.toMillis?.() ?? 0;
+    const fechaB = b.creadoEn?.toMillis?.() ?? 0;
+
+    return fechaB - fechaA;
+   })
+  .slice(0, 5);
 
   // Obtener los últimos cinco movimientos
   const recientes = [...movimientos]
