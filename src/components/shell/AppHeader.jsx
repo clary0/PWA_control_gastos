@@ -5,14 +5,18 @@ import BarraSesion from '../BarraSesion.jsx'
 
 export default function AppHeader({ enLinea }) {
   return (
-    <header className="navbar navbar-dark bg-gastos sticky-top">
+    <header className="app-header navbar navbar-dark bg-gastos sticky-top">
       <div className="container flex-nowrap">
-        <Link to="/" className="navbar-brand fw-bold text-truncate">
-          <i className="bi bi-wallet2 me-2" aria-hidden="true"></i>
-           Control de Gastos
+        <Link to="/" className="app-brand navbar-brand text-truncate">
+          <img
+            className="app-brand-icon"
+            src="/pwa-192x192.png"
+            alt=""
+          />
+          <span className="app-brand-name">Control de Gastos</span>
         </Link>
 
-        <div className="d-flex align-items-center gap-2">
+        <div className="app-header-actions d-flex align-items-center gap-2">
           <InstallButton />
           <NetworkBadge enLinea={enLinea} />
           <BarraSesion />
