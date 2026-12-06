@@ -1,4 +1,3 @@
-
 /* ========================================
    TEMA: CONTROL DE GASTOS PERSONALES
    ======================================== */
@@ -11,6 +10,10 @@
   --bs-link-color-rgb: 30, 73, 56;
 
   --fondo: #f4f7f5;
+  --fondo-panel: #e2eee6;
+  --fondo-ingreso: #d8efdf;
+  --fondo-gasto: #ffe4e0;
+  --fondo-disponible: #c8e6d1;
   --borde: #e1e9e3;
   --texto-secundario: #65736a;
   --verde-claro: #e6f1e9;
@@ -34,7 +37,9 @@ body {
 
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: var(--fondo);
+  background:
+    radial-gradient(ellipse at top, #eaf2ed 0, transparent 48%),
+    var(--fondo);
   color: #26352d;
   line-height: 1.5;
 }
@@ -47,6 +52,49 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+.app-header {
+  min-height: 64px;
+  padding: 8px 0;
+  box-shadow: 0 5px 18px #102d222b;
+}
+
+.app-header .container {
+  gap: 12px;
+}
+
+.app-brand {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app-brand-icon {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  object-fit: cover;
+  background: var(--gastos);
+}
+
+.app-brand-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-header-actions {
+  flex-shrink: 0;
 }
 
 /* ========================================
@@ -113,30 +161,125 @@ body {
 
 .vista-actual {
   width: 100%;
+  max-width: 1440px;
   min-width: 0;
   min-height: 240px;
-  padding: 24px;
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 32px);
   background: white;
+  border: 1px solid #dfe9e2;
+  border-top: 3px solid var(--verde-acento);
+  border-radius: 18px;
+  box-shadow: 0 14px 36px #1e493812;
+}
+
+.area-contenido.perfil-card {
+  max-width: 720px;
+  margin: 28px auto 0;
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
   border: 1px solid var(--borde);
+  border-radius: 18px;
+  box-shadow: 0 14px 34px #1e493814;
+  text-align: center;
+}
+
+.perfil-portada {
+  position: relative;
+  height: 156px;
+  overflow: hidden;
+  background: linear-gradient(120deg, #173b2f, #1e4938 58%, #357450);
+}
+
+.perfil-portada::before,
+.perfil-portada::after {
+  position: absolute;
+  content: '';
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.perfil-portada::before {
+  top: -112px;
+  right: -34px;
+  width: 250px;
+  height: 250px;
+  border: 1px solid #ffffff45;
+  box-shadow: 0 0 0 22px #ffffff12, 0 0 0 48px #ffffff0a;
+}
+
+.perfil-portada::after {
+  right: 28%;
+  bottom: -96px;
+  width: 150px;
+  height: 150px;
+  background: #ffffff0d;
+}
+
+.perfil-cuerpo {
+  position: relative;
+  padding: 0 clamp(20px, 5vw, 40px) 32px;
+  background: linear-gradient(180deg, #edf4ef 0, #f8fbf9 100%);
+}
+
+.perfil-avatar-contenedor {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin: -46px auto 14px;
+}
+
+.perfil-avatar {
+  display: flex;
+  width: 92px;
+  height: 92px;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px #d8e4dc, 0 8px 18px #173b2f24;
+}
+
+.perfil-avatar-foto {
+  object-fit: cover;
+}
+
+.perfil-card .perfil-nombre {
+  margin: 0 0 5px;
+  color: var(--gastos);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.perfil-insignia {
+  margin-bottom: 20px;
+}
+
+.perfil-correo {
+  margin-bottom: 18px;
+  padding: 16px;
+  border: 1px solid #dfe9e2;
   border-radius: 12px;
-  box-shadow: 0 3px 10px #1e49380a;
+  background: #fff;
+  box-shadow: 0 4px 12px #1e49380a;
+}
+
+.perfil-metodo-acceso {
+  margin-bottom: 16px;
+  padding: 14px 0;
+  border-top: 1px solid #d6e2d9;
+  border-bottom: 1px solid #d6e2d9;
 }
 
 /* Títulos y textos */
 
-.etiqueta {
-  margin: 0 0 8px;
-  color: var(--verde-acento);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.3;
-}
-
 .vista-actual h1,
 .vista-actual h2 {
   margin: 0 0 12px;
-  font-size: clamp(1.5rem, 2.3vw, 1.75rem);
+  font-size: clamp(1.6rem, 2.5vw, 1.9rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -154,10 +297,12 @@ body {
   width: 100%;
   min-width: 0;
   margin-top: 24px;
-  padding: 28px 16px;
-  border: 1px dashed #b9cbbf;
-  border-radius: 8px;
-  background: var(--fondo);
+  padding: 24px 16px;
+  border: 1px solid #bfd3c5;
+  border-left: 5px solid #779b83;
+  border-radius: 14px;
+  background: var(--fondo-panel);
+  box-shadow: 0 6px 18px #1e49380a;
   color: var(--texto-secundario);
   text-align: center;
 }
@@ -302,9 +447,10 @@ button {
   transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 
-.shell-nav a span {
+.shell-nav a > i {
   font-size: 20px;
   line-height: 1;
+  transition: transform 160ms ease;
 }
 
 .shell-nav a.activo {
@@ -320,12 +466,24 @@ button {
   color: var(--gastos);
 }
 
+.shell-nav a:hover > i {
+  transform: translateY(-2px);
+}
+
+.shell-nav a.activo > i {
+  transform: scale(1.08);
+}
+
 /* ========================================
    BOTONES PERSONALIZADOS
    ======================================== */
 
 .bg-gastos {
   background-color: var(--gastos) !important;
+}
+
+.app-header.bg-gastos {
+  background: linear-gradient(110deg, #173b2f, var(--gastos) 68%, #285842) !important;
 }
 
 .btn-gastos {
@@ -364,34 +522,66 @@ button {
 
 .tarjetas-resumen {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
   margin-top: 24px;
 }
 
 .tarjeta-financiera {
+  display: flex;
+  min-height: 184px;
   min-width: 0;
-  background: white;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px;
+  background: #f8fbf9;
   border: 1px solid var(--borde);
-  border-radius: 12px;
-  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px #1e493812;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.tarjeta-financiera:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px #1e49381c;
+}
+
+.tarjeta-financiera.ingreso {
+  background: var(--fondo-ingreso);
+  border-color: #b6d6bf;
+  border-left: 5px solid var(--verde-acento);
+}
+
+.tarjeta-financiera.gasto {
+  background: var(--fondo-gasto);
+  border-color: #edc3bd;
+  border-left: 5px solid var(--rojo);
 }
 
 .tarjeta-financiera i {
-  font-size: 28px;
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #ffffffbd;
+  font-size: 22px;
 }
 
 .tarjeta-financiera h3 {
-  margin-top: 12px;
-  font-size: 15px;
+  margin: 16px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
   color: var(--texto-secundario);
 }
 
 .tarjeta-financiera p {
   margin-bottom: 0;
-  font-size: 23px;
-  font-weight: bold;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 700;
   color: var(--gastos);
+  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
@@ -404,8 +594,9 @@ button {
 }
 
 .tarjeta-financiera.disponible {
-  grid-column: 1 / -1;
-  background: var(--verde-claro);
+  background: var(--fondo-disponible);
+  border-color: #a9cfb5;
+  border-left: 5px solid var(--gastos);
 }
 
 .tarjeta-financiera.disponible i {
@@ -418,12 +609,107 @@ button {
 
 .movimientos-recientes {
   margin-top: 24px;
-  background: white;
+  background: var(--fondo-panel);
 }
 
 .movimientos-recientes h3 {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
   color: var(--gastos);
   font-size: 17px;
+}
+
+.movimientos-recientes .table-responsive {
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid #d5e2d9;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.movimientos-recientes .table {
+  margin-bottom: 0;
+}
+
+.movimientos-recientes thead th {
+  background: #d3e6d9;
+  border-bottom: 0;
+  color: var(--gastos);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.movimientos-recientes tbody td {
+  background: #fff;
+}
+
+.movimientos-recientes tbody tr:nth-child(even) td,
+.tabla-movimientos tbody tr:nth-child(even) td {
+  background: #f7faf8;
+}
+
+.movimientos-recientes tbody tr:hover td,
+.tabla-movimientos tbody tr:hover td {
+  background: #edf5ef;
+}
+
+.tipo-movimiento {
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.tipo-movimiento--ingreso {
+  color: #17633b;
+  background: #e0f2e6;
+  border-color: #c3e3ce;
+}
+
+.tipo-movimiento--gasto {
+  color: #9c2922;
+  background: #ffebe8;
+  border-color: #f2d0cb;
+}
+
+.estado-vacio {
+  display: flex;
+  min-height: 156px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.estado-vacio > i {
+  display: inline-flex;
+  width: 52px;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 17px;
+  background: #fff;
+  color: var(--verde-acento);
+  box-shadow: 0 4px 12px #1e493812;
+  font-size: 25px;
+}
+
+.estado-vacio p,
+.estado-vacio h3 {
+  margin: 0;
+}
+
+.estado-vacio p {
+  color: var(--texto-secundario);
+}
+
+.estado-vacio h3 {
+  color: var(--gastos);
+  font-size: 1rem;
 }
 
 /* ========================================
@@ -506,10 +792,10 @@ button {
 
 .registrar-contenido {
   width: 100%;
-  padding: 28px;
-  background: var(--fondo);
+  padding: clamp(16px, 2.5vw, 28px);
+  background: var(--fondo-panel);
   border: 1px solid var(--borde);
-  border-radius: 12px;
+  border-radius: 16px;
 }
 
 .registrar-formulario {
@@ -553,9 +839,9 @@ button {
   color: var(--gastos);
   background: white;
   border: 1px solid var(--borde);
-  border-radius: 10px;
+  border-radius: 14px;
   font-size: 15px;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
 .registrar-tipo i {
@@ -565,6 +851,7 @@ button {
 .registrar-tipo:hover {
   border-color: var(--verde-acento);
   background: var(--verde-claro);
+  transform: translateY(-2px);
 }
 
 .registrar-tipo.seleccionado {
@@ -576,13 +863,14 @@ button {
 .registrar-control {
   display: block;
   width: 100%;
-  min-height: 44px;
+  min-height: 48px;
   padding: 10px 12px;
   color: #26352d;
   background: white;
   border: 1px solid #ced9d1;
-  border-radius: 7px;
+  border-radius: 10px;
   font: inherit;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .registrar-control:focus {
@@ -740,7 +1028,7 @@ button {
   color: white;
   background: var(--gastos);
   border: 1px solid var(--gastos);
-  border-radius: 8px;
+  border-radius: 12px;
   font-size: 15px;
   font-weight: 700;
   transition: background 0.2s;
@@ -774,6 +1062,14 @@ button {
 
   .vista-actual {
     padding: 20px;
+  }
+
+  .tarjetas-resumen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tarjeta-financiera.disponible {
+    grid-column: 1 / -1;
   }
 }
 
@@ -825,16 +1121,17 @@ button {
     font-size: clamp(10px, 3vw, 12px);
   }
 
-  .shell-nav a span {
+  .shell-nav a > i {
     font-size: 19px;
   }
 
-  .tarjetas-resumen {
-    grid-template-columns: 1fr;
+  .tarjeta-financiera {
+    min-height: 164px;
+    padding: 16px;
   }
 
-  .tarjeta-financiera.disponible {
-    grid-column: auto;
+  .tarjeta-financiera p {
+    font-size: 1.2rem;
   }
 
   .registrar-contenido {
@@ -852,12 +1149,31 @@ button {
   }
 }
 
+@media (max-width: 360px) {
+  .tarjetas-resumen {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta-financiera.disponible {
+    grid-column: auto;
+  }
+}
+
 /* ========================================
    RESPETAR PREFERENCIA DE MOVIMIENTO
    ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .skeleton {
+  .skeleton,
+  .tarjeta-financiera,
+  .shell-nav a > i {
     animation: none;
+    transition: none;
+  }
+
+  .tarjeta-financiera:hover,
+  .shell-nav a:hover > i,
+  .shell-nav a.activo > i {
+    transform: none;
   }
 }

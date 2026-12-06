@@ -138,9 +138,7 @@ export default function Registrar() {
     <>
       <section className="vista-actual registrar-vista">
 
-        <p className="etiqueta">MIS FINANZAS</p>
-
-        <h2>Nuevo movimiento</h2>
+        <h1>Nuevo movimiento</h1>
 
         <p className="registrar-descripcion">
           Registra tus ingresos y gastos fácilmente.

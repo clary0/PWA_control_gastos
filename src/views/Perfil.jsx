@@ -8,8 +8,7 @@ export default function Perfil() {
   return (
     <>
       <section className="vista-actual">
-        <p className="etiqueta">MI CUENTA</p>
-        <h2>Mi perfil</h2>
+        <h1>Mi perfil</h1>
 
         {!usuario ? (
           <div className="perfil-cargando">
@@ -20,58 +19,44 @@ export default function Perfil() {
             </p>
           </div>
         ) : (
-          <div className="area-contenido p-0 overflow-hidden">
+          <div className="area-contenido perfil-card">
+            <div className="perfil-portada" aria-hidden="true"></div>
 
-
-            <div style={{
-                  background: '#1e4938',
-                  height: '145px'
-                  }}
-            ></div>
-
-            <div className="px-4 pb-4 text-center">
-
-              <div style={{ marginTop: '-45px' }}>
+            <div className="perfil-cuerpo">
+              <div className="perfil-avatar-contenedor">
                 {usuario.isAnonymous ? (
-                  <div
-                    className="rounded-circle bg-white d-flex align-items-center justify-content-center mx-auto border border-3"
-                    style={{ width: 90, height: 90 }}
-                  >
+                  <div className="perfil-avatar">
                     <i className="bi bi-person-fill fs-1 text-success"></i>
                   </div>
                 ) : usuario.photoURL ? (
                   <img
                     src={usuario.photoURL}
                     alt="Foto de perfil"
-                    className="rounded-circle border border-3 border-white"
+                    className="perfil-avatar perfil-avatar-foto"
                     width="90"
                     height="90"
-                    style={{ objectFit: 'cover' }}
                   />
                 ) : (
-                  <div
-                    className="rounded-circle bg-white d-flex align-items-center justify-content-center mx-auto border border-3"
-                    style={{ width: 90, height: 90 }}
-                  >
+                  <div className="perfil-avatar">
                     <i className="bi bi-person-fill fs-1 text-success"></i>
                   </div>
                 )}
               </div>
 
-              <h4 className="fw-semibold mt-3 mb-1">
+              <h2 className="perfil-nombre">
                 {usuario.isAnonymous
                   ? 'Usuario invitado'
                   : usuario.displayName || 'Mi cuenta'}
-              </h4>
+              </h2>
 
-              <span className="badge rounded-pill text-bg-success mb-3">
+              <span className="perfil-insignia badge rounded-pill text-bg-success">
                 {usuario.isAnonymous
                   ? 'Cuenta de invitado'
                   : 'Cuenta vinculada'}
               </span>
 
               {!usuario.isAnonymous && (
-                <div className="bg-light rounded-3 p-3 text-start mb-3">
+                <div className="perfil-correo text-start">
                   <p className="small text-secondary mb-1">
                     CORREO ELECTRÓNICO
                   </p>
@@ -102,7 +87,7 @@ export default function Perfil() {
                 </>
               ) : (
                 <>
-                  <div className="d-flex align-items-center justify-content-between py-3 border-top border-bottom mb-3">
+                  <div className="perfil-metodo-acceso d-flex align-items-center justify-content-between">
                     <span className="text-secondary small">
                       Método de acceso
                     </span>
