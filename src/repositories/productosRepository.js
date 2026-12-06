@@ -1,4 +1,3 @@
-
 import { API } from '../config/api';
 import { getJSON, ErrorHttp } from '../services/http';
 import { dbLocal } from '../db/local';
