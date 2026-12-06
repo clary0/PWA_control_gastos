@@ -1,4 +1,4 @@
-
+import { useEffect } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 
 // Registra el Service Worker y avisa cuando hay una versión nueva
@@ -7,6 +7,49 @@ export default function AvisoActualizacion() {
     needRefresh: [hayVersionNueva, setHayVersionNueva],
     updateServiceWorker,
   } = useRegisterSW()
+
+  useEffect(() => {
+    if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
+
+    let registration
+    let comprobando = false
+    let activo = true
+
+    const comprobarActualizacion = async () => {
+      if (!activo || comprobando || document.visibilityState !== 'visible') {
+        return
+      }
+
+      comprobando = true
+
+      try {
+        if (!registration) {
+          registration = await navigator.serviceWorker.ready
+        }
+
+        if (activo) {
+          await registration.update()
+        }
+      } catch (error) {
+        console.error('No se pudo comprobar si hay una actualización:', error)
+      } finally {
+        comprobando = false
+      }
+    }
+
+    const intervalo = window.setInterval(
+      () => void comprobarActualizacion(),
+      60_000
+    )
+    document.addEventListener('visibilitychange', comprobarActualizacion)
+    void comprobarActualizacion()
+
+    return () => {
+      activo = false
+      window.clearInterval(intervalo)
+      document.removeEventListener('visibilitychange', comprobarActualizacion)
+    }
+  }, [])
 
   if (!hayVersionNueva) return null
 
